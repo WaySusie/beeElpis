@@ -15,10 +15,10 @@ module.exports = {
     {
       key: 'client',
       name: '客户管理（拼多多）',
-      menuType: 'module',
-      moduleType: 'custom',
-      customConfig: {
-        path: '/todo',
+      moduleType: 'schema',
+      schemaConfig: {
+        api: '/api/client',
+        schemaConfig: {},
       },
     },
     {
@@ -75,9 +75,10 @@ module.exports = {
                 key: 'tags',
                 name: '标签',
                 menuType: 'module',
-                moduleType: 'custom',
-                customConfig: {
-                  path: '/todo',
+                moduleType: 'schema',
+                schemaConfig: {
+                  api: '/api/client',
+                  schemaConfig: {},
                 },
               },
             ],

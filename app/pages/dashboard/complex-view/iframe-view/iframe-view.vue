@@ -24,7 +24,6 @@ const setPath = () => {
 onMounted(() => {
   setPath();
 });
-
 watch(
   [() => route.query.key, () => route.query.sider_key, () => menuStore.menuList],
   () => {
