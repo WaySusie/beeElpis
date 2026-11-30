@@ -11,6 +11,5 @@
 </template>
 <script setup>
 const { menuItem } = defineProps(['menuItem']);
-console.log('%c [ menuItem ]-14', 'font-size:13px; background:pink; color:#bf2c9f;', menuItem);
 </script>
 <style lang="less" scoped></style>

@@ -1,6 +1,6 @@
 <template>
   <el-config-provider :locale="zhCn">
-    <header-view :projName="projName" @menu-select="onMenuSelect">
+    <header-view :proj-name="projName" @menu-select="onMenuSelect">
       <template #main-content>
         <router-view></router-view>
       </template>
@@ -11,7 +11,7 @@
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import zhCn from 'element-plus/es/locale/lang/zh-cn';
-import headerView from './complex-view/header-view/header-view.vue';
+import HeaderView from './complex-view/header-view/header-view.vue';
 import $curl from '$common/curl.js';
 import { useProjectStore } from '$store/project.js';
 import { useMenuStore } from '$store/menu.js';
@@ -92,4 +92,8 @@ const onMenuSelect = menuItem => {
   });
 };
 </script>
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+:deep(.el-main) {
+  padding: 0;
+}
+</style>
