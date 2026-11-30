@@ -42,11 +42,10 @@ const lodding = ref(false);
 
 const modelList = ref([]);
 
-const onEnter = item => {
-  console.log('onEnter', item);
-  //   uni.navigateTo({
-  //     url: `/pages/project-detail/project-detail?projectId=${item.key}`,
-  //   });
+const onEnter = projItem => {
+  const { origin } = window.location;
+
+  window.open(`${origin}/view/dashboard#${projItem.homepage}`);
 };
 
 async function getModelList() {

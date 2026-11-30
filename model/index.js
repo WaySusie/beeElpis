@@ -69,7 +69,7 @@ module.exports = app => {
 
       const projKey = file.match(/\/project\/(.*?)\.js/)?.[1];
 
-      const modelItem = modelList.find(item => item.model?.key === modelKey);
+      let modelItem = modelList.find(item => item.model?.key === modelKey);
 
       if (!modelItem) {
         //初始化 model 数据结构
@@ -83,6 +83,7 @@ module.exports = app => {
       }
       modelItem.project[projKey] = require(path.resolve(file));
       modelItem.project[projKey].key = projKey; // 注入 projectKey
+      modelItem.project[projKey].modelKey = modelKey; // 注入 modelKey
     }
 
     if (type === 'model') {

@@ -24,7 +24,7 @@ const webpackConfig = webpackMerge.smart(baseConfig, {
     rules: [
       {
         test: /\.css$/,
-        use: [MinCssExtractPlugin.loader, 'happypack/loader?id=css', 'style-loader', 'css-loader'],
+        use: [MinCssExtractPlugin.loader, 'happypack/loader?id=css'],
       },
       {
         test: /\.js$/,
@@ -40,7 +40,7 @@ const webpackConfig = webpackMerge.smart(baseConfig, {
     // 打包后的文件存放路径
     path: path.join(process.cwd(), './app/public/dist/prod/'), // 输出目录,
     // 打包后文件引用路径
-    publicPath: '/dist/prod',
+    publicPath: '/dist/prod/',
     // 清除打包目录
     clean: true,
     // 跨域加载

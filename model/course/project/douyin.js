@@ -1,12 +1,13 @@
 module.exports = {
   name: '抖音课程',
   desc: '抖音课程系统',
-  homepage: '',
+  homepage: '/todo?proj_key=douyin&key=traffic',
   menu: [
     {
       key: 'traffic',
       name: '流量管理',
-      menuType: 'sider',
+      menuType: 'module',
+      moduleType: 'sider',
       siderConfig: {
         menu: [
           {
@@ -15,7 +16,7 @@ module.exports = {
             menuType: 'module',
             moduleType: 'custom',
             customConfig: {
-              path: '/user-traffic',
+              path: '/todo',
             },
           },
         ],
