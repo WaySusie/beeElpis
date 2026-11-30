@@ -43,7 +43,7 @@ module.exports = {
             moduleType: 'iframe',
             menuType: 'module',
             iframeConfig: {
-              path: '/todo',
+              path: 'https://www.baidu.com',
             },
           },
 
@@ -67,7 +67,7 @@ module.exports = {
                 name: '二级分类',
                 menuType: 'module',
                 moduleType: 'iframe',
-                customConfig: {
+                iframeConfig: {
                   path: 'www.baidu.com',
                 },
               },

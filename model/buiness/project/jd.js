@@ -46,7 +46,7 @@ module.exports = {
               name: '二级分类',
               menuType: 'module',
               moduleType: 'iframe',
-              customConfig: {
+              iframeConfig: {
                 path: 'www.baidu.com',
               },
             },

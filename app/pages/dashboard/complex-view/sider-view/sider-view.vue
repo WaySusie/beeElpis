@@ -85,6 +85,7 @@ watch(
     setMenuList();
     setActiveKey();
   },
+  { deep: true },
 );
 
 watch(() => {
@@ -97,7 +98,7 @@ onMounted(() => {
   setActiveKey();
 });
 
-const hanleMenuSelect = menuKey => {
+function hanleMenuSelect(menuKey) {
   const menuItem = menuStore.findMenuItem({
     key: 'key',
     value: menuKey,
@@ -128,7 +129,7 @@ const hanleMenuSelect = menuKey => {
       proj_key: route.query.proj_key,
     },
   });
-};
+}
 
 const onMenuSelect = menuKey => {
   hanleMenuSelect(menuKey);
