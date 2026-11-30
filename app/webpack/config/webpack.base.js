@@ -136,15 +136,16 @@ module.exports = {
           // 打包第三方依赖库
           name: 'vendors',
           test: /[\\/]node_modules[\\/]/, // 打包 node_modules 中的文件
-          priority: -20, // 优先级 数字越大，优先级越高
+          priority: 20, // 优先级 数字越大，优先级越高
           enforce: true, // 强制执行
           reuseExistingChunk: true, // 如果当前 chunk 包含已从主 bundle 中拆分出的模块，则它将被重用，而不是生成新的模块
         },
         common: {
           // 公共模块
+          test: /[\\/]common|widgets[\\/]/, // 打包 common|widgets 中的文件
           name: 'common', // 模块名称
           minChunks: 2, // 被两处引用即被归为公共模块
-          priority: -10, // 优先级
+          priority: 10, // 优先级
           reuseExistingChunk: true, // 如果当前 chunk 包含已从主 bundle 中拆分出的模块，则它将被重用，而不是生成新的模块
           minSize: 1, // 最小分割大小（1 byte）
         },

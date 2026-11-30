@@ -40,7 +40,7 @@ export default (pageComponent, { routes, libs } = {}) => {
   if (routes && routes.length) {
     const router = createRouter({
       history: createWebHashHistory(), // 使用 hash 模式
-      routes: pageComponent.router.routes, // 路由配置
+      routes, // 路由配置
     });
 
     app.use(router);

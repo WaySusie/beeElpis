@@ -1,15 +1,25 @@
 module.exports = {
-  name: '淘宝',
-  desc: '淘宝电商系统',
-  homepage: '',
+  name: '拼多多',
+  desc: '拼多多电商系统',
+  homepage: '/todo?proj_key=pdd&key=order',
   menu: [
     {
       key: 'order',
       name: '商品管理（拼多多）',
+      menuType: 'module',
+      moduleType: 'custom',
+      customConfig: {
+        path: '/todo',
+      },
     },
     {
       key: 'client',
       name: '客户管理（拼多多）',
+      menuType: 'module',
+      moduleType: 'custom',
+      customConfig: {
+        path: '/todo',
+      },
     },
     {
       key: 'data',
@@ -24,15 +34,16 @@ module.exports = {
             menuType: 'module',
             moduleType: 'custom',
             customConfig: {
-              path: '/analysis',
+              path: '/todo',
             },
           },
           {
             key: 'sider-search',
             name: '信息查询',
             moduleType: 'iframe',
+            menuType: 'module',
             iframeConfig: {
-              path: '/analysis',
+              path: '/todo',
             },
           },
         ],
@@ -42,8 +53,9 @@ module.exports = {
       key: 'search',
       name: '信息查询',
       menuType: 'module',
+      moduleType: 'custom',
       customConfig: {
-        path: '/customer',
+        path: '/todo',
       },
     },
   ],
