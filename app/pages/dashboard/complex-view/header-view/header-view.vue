@@ -31,7 +31,7 @@
             <el-dropdown-item
               :key="item.key"
               v-for="item in projectStore.projectList"
-              @command="item.key"
+              :command="item.key"
               :disabled="item.name === projName"
             >
               {{ item.name }}

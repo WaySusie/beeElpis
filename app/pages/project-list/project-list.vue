@@ -40,25 +40,25 @@ import $curl from '$common/curl.js';
 // 在 template 中，用 - 连接小写
 import HeaderContainer from '$widgets/header-container/header-container.vue';
 
-const lodding = ref(false);
+const loading = ref(false);
 
 const modelList = ref([]);
 
 const onEnter = projItem => {
   const { origin } = window.location;
 
-  window.open(`${origin}/view/dashboard#${projItem.homepage}`);
+  window.open(`${origin}/view/dashboard${projItem.homepage}`);
 };
 
 async function getModelList() {
-  lodding.value = true;
+  loading.value = true;
   const res = await $curl({
     method: 'get',
     url: '/api/project/model_list',
     errorMessages: '获取项目列表失败',
   });
 
-  lodding.value = false;
+  loading.value = false;
 
   if (!res || !res.success || !res.data) {
     return;

@@ -35,7 +35,8 @@ async function getProjectList() {
     method: 'get',
     url: '/api/project/list',
     query: {
-      proj_key: route.query.key,
+      proj_key: route.query.proj_key,
+      aa: 11,
     },
   });
 
@@ -69,7 +70,7 @@ async function getMenu() {
 
 // 点击菜单回调
 const onMenuSelect = menuItem => {
-  const { moduleType, key, costomConfig } = menuItem;
+  const { moduleType, key, customConfig } = menuItem;
 
   // 如果是当前页面，不处理
   if (key === route.query.key) {
@@ -80,11 +81,11 @@ const onMenuSelect = menuItem => {
     sider: '/sider',
     iframe: '/iframe',
     schema: '/schema',
-    custom: costomConfig?.path,
+    custom: customConfig?.path,
   };
 
   router.push({
-    path: pathMap[moduleType],
+    path: `/view/dashboard${pathMap[moduleType]}`,
     query: {
       key: key,
       proj_key: route.query.proj_key,

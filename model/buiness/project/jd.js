@@ -1,7 +1,7 @@
 module.exports = {
   name: '京东',
   desc: '京东电商系统',
-  homepage: '/todo?proj_key=jd&key=product',
+  homepage: '/schema?proj_key=jd&key=product',
   menu: [
     {
       key: 'shop-setting',
@@ -23,7 +23,7 @@ module.exports = {
           menuType: 'module',
           moduleType: 'iframe',
           customConfig: {
-            path: 'https://www.baidu.com',
+            path: 'https://www.baidu.com/',
           },
         },
         {
@@ -47,7 +47,7 @@ module.exports = {
               menuType: 'module',
               moduleType: 'iframe',
               iframeConfig: {
-                path: 'www.baidu.com',
+                path: 'https://www.baidu.com/',
               },
             },
             {

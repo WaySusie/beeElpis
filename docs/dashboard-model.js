@@ -1,3 +1,5 @@
+import { ElTableColumn } from "element-plus"
+
 {
     mode: 'dashboard', // 模板类型，不同模板类型对应不一样的模板数据结构
     name: '', // 模板名称
@@ -43,14 +45,36 @@
                     properties: {
                         key: {
                             ...schema,
+                            type: 'string', // 字段类型
                             label: '', // 字段的中文名
+                            tableOption:{
+                                ...elTableColumnConfig, // 标准 el-table-column 配置
+                                toFixed: 0,
+                                visiable: true, // 是否在表格中展示 默认为 true 枚举：true/false
+
+                            }, // 字段在表格中的配置
+                            searchOption:{}, // 字段在搜索栏中的配置
+                            formOption:{}, // 字段在表单中的配置
                         },
                         ...
                     }
                 }, 
             }, 
             tableConfig:{ // table 相关配置
-                
+                headerButtons:[
+                    {
+                        label: '', // 按钮名称
+                        eventKey: '', // 按钮事件唯一标识
+                        eventOption:{}, // 标准el-button 配置
+                        ...elButtonConfig, // 标准 el-button 配置
+                    }
+                ], // 表格头部按钮
+                rowButtons:[{
+                    label: '', // 按钮名称
+                    eventKey: '', // 按钮事件唯一标识
+                    eventOption:{}, // 标准el-button 配置
+                    ...elButtonConfig, // 标准 el-button 配置
+                }] // 表格行内按钮
             },
             searchConfig:{ // search 相关配置
                 

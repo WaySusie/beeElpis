@@ -20,9 +20,15 @@ const curl = ({
   const st = Date.now();
 
   // 构造请求参数
-  // const params = {
-  //   ...query, // url query
-  // };
+  const dtoHeaders = {
+    ...headers,
+    s_t: st,
+    s_sign: md5(`${signKey}_${st}`),
+  };
+
+  if (url.indexOf('/api/proj') > -1 && window.projKey) {
+    dtoHeaders.proj_key = window.projKey;
+  }
 
   const ajaxSting = {
     url, // 请求地址
@@ -31,11 +37,7 @@ const curl = ({
     data, // 请求参数 post body
     responseType, // 请求返回类型 response data type
     timeout, // 请求超时时间 timeout
-    headers: {
-      ...headers,
-      s_t: st,
-      s_sign: md5(`${signKey}_${st}`),
-    },
+    headers: dtoHeaders,
   };
 
   return axios
@@ -53,11 +55,14 @@ const curl = ({
           ElMessage.error('请求参数异常');
         } else if (code === 445) {
           ElMessage.error('请求不合法');
+        } else if (code === 446) {
+          ElMessage.error('缺少项目必要参数');
         } else if (code === 50000) {
           ElMessage.error(message);
         } else {
           ElMessage.error(errorMessage);
         }
+
         console.error(message);
 
         return Promise.resolve({ success, code, message });

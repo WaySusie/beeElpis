@@ -1,16 +1,16 @@
 module.exports = {
   name: '拼多多',
   desc: '拼多多电商系统',
-  homepage: '/todo?proj_key=pdd&key=order',
+  homepage: '/schema?proj_key=pdd&key=product',
   menu: [
     {
-      key: 'order',
+      key: 'product',
       name: '商品管理（拼多多）',
-      menuType: 'module',
-      moduleType: 'custom',
-      customConfig: {
-        path: '/todo',
-      },
+      // menuType: 'module',
+      // moduleType: 'custom',
+      // customConfig: {
+      // path: '/todo',
+      // },
     },
     {
       key: 'client',
@@ -18,7 +18,7 @@ module.exports = {
       moduleType: 'schema',
       schemaConfig: {
         api: '/api/client',
-        schemaConfig: {},
+        schema: {},
       },
     },
     {
@@ -43,7 +43,7 @@ module.exports = {
             moduleType: 'iframe',
             menuType: 'module',
             iframeConfig: {
-              path: 'https://www.baidu.com',
+              path: 'https://www.baidu.com/',
             },
           },
 
@@ -68,7 +68,7 @@ module.exports = {
                 menuType: 'module',
                 moduleType: 'iframe',
                 iframeConfig: {
-                  path: 'www.baidu.com',
+                  path: 'https://www.baidu.com/',
                 },
               },
               {

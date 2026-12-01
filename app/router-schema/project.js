@@ -1,5 +1,5 @@
 module.exports = {
-  '/api/project': {
+  '/api/proj/project': {
     get: {
       query: {
         type: 'object',
@@ -12,7 +12,7 @@ module.exports = {
       },
     },
   },
-  '/api/project/list': {
+  '/api/proj/project/list': {
     get: {
       query: {
         type: 'object',

@@ -5,15 +5,18 @@
   </el-row>
 </template>
 <script setup>
+import { provide } from 'vue';
 import SearchPanel from './complex-view/search-panel/search-panel.vue';
 import TablePanel from './complex-view/table-panel/table-panel.vue';
 import { useSchema } from './hook/schema.js';
 
-const { api } = useSchema();
+const { api, tableSchema, tableConfig } = useSchema();
 
-setTimeout(() => {
-  console.log('%c [ api ]-14', 'font-size:13px; background:pink; color:#bf2c9f;', api.value);
-}, 1000);
+provide('schemaViewData', {
+  api,
+  tableSchema,
+  tableConfig,
+});
 </script>
 <style lang="less" scoped>
 .schema-view {

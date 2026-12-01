@@ -13,11 +13,13 @@
 <body>
     <div id="root"></div>
 
+    <input id="projKey" type="input" value="{{projKey}}" style="display: none;" />
     <input id="env" type="input" value="{{env}}" style="display: none;" />
     <input id="options" type="input" value="{{options}}" style="display: none;" />
 </body>
 <script type="text/javascript">
     try {
+        window.projKey = document.getElementById('projKey').value;
         window.env = document.getElementById('env').value;
         const options = document.getElementById('options').value;
         window.options = JSON.parse(options);

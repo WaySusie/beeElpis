@@ -1,4 +1,4 @@
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch, onMounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import { useMenuStore } from '$store/menu.js';
 
@@ -7,6 +7,8 @@ export function useSchema () {
   const menuStore = useMenuStore();
 
   const api = ref('');
+  const tableSchema = ref({});
+  const tableConfig = ref({});
 
   // 构造 schema Config 相关配置，输送给 schemaView 组件使用
   const buildData = function () {
@@ -20,8 +22,54 @@ export function useSchema () {
     if (menuItem && menuItem.schemaConfig) {
       const { schemaConfig: sConfig } = menuItem;
 
+      const configSchema = JSON.parse(JSON.stringify(sConfig));
+
       api.value = sConfig.api ?? '';
+
+      tableSchema.value = {};
+      tableConfig.value = undefined;
+
+      nextTick(() => {
+        tableSchema.value = buildDtoSchema(configSchema.schema, 'table');
+        tableConfig.value = configSchema.schema?.tableConfig;
+      });
     }
+  };
+
+  // 通用构建 schema 方法（清除噪音）
+  const buildDtoSchema = (_schema, comName) => {
+    if (!_schema?.properties) {
+      return {};
+    }
+
+    const dtoSchema = {
+      type: 'object',
+      properties: {},
+    };
+
+    // 提取有效 schema 字段信息
+    for (const key in _schema.properties) {
+      const props = _schema.properties[key];
+
+      if (props[`${comName}Option`]) {
+        let dtoProps = {};
+
+        // 提取 props 中有效字段，存放到 dtoProps 中
+        for (const pKey in props) {
+          if (pKey.indexOf('Option') < 0) {
+            dtoProps[pKey] = props[pKey];
+          }
+        }
+
+        // 处理 comName Option 字段
+
+        dtoProps = Object.assign({}, dtoProps, { [`${comName}Option`]: props[`${comName}Option`] });
+
+        dtoSchema.properties[key] = dtoProps;
+      }
+    }
+
+    return dtoSchema;
   };
 
   onMounted(() => {
@@ -38,5 +86,7 @@ export function useSchema () {
 
   return {
     api,
+    tableSchema,
+    tableConfig,
   };
 }

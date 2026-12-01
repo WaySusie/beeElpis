@@ -112,7 +112,7 @@ module.exports = {
     new webpack.DefinePlugin({
       __VUE_OPTIONS_API__: true, // 开启 Options API
       __VUE_PROD_DEVTOOLS__: false, // 关闭生产环境下的 devtools
-      __VUE_PROD_HYDRATION_MISMATCH__: false, // 关闭生产环境下的 “水合“ 检查
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false, // 关闭生产环境下的 “水合“ 检查
     }),
 
     // 构造最终渲染的页面

@@ -1,13 +1,13 @@
 module.exports = {
   name: '淘宝',
   desc: '淘宝电商系统',
-  homepage: '/todo?proj_key=taobao&key=order',
+  homepage: '/schema?proj_key=taobao&key=product',
   menu: [
     {
       key: 'order',
       name: '订单管理',
-      menuType: 'module',
-      moduleType: 'iframe',
+      // menuType: 'module',
+      // moduleType: 'iframe',
       iframeConfig: {
         path: 'https://www.taobao.com',
       },
