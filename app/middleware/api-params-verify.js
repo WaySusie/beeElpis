@@ -9,7 +9,7 @@ module.exports = app => {
 
   return async (ctx, next) => {
     // 只针对 API 请求做签名校验
-    if (ctx.path.indexOf('/api') < 0) {
+    if (ctx.path.indexOf('/api/') < 0) {
       return await next();
     }
 
@@ -59,6 +59,8 @@ module.exports = app => {
       valid = validate(headers);
     }
 
+    if (!schema) return await next(); // ← 找不到 schema 就直接放行
+
     // 校验 body
     if (valid && body && schema.body) {
       schema.body.$schema = $schema;
@@ -82,8 +84,6 @@ module.exports = app => {
       validate = ajv.compile(schema.params);
       valid = validate(params);
     }
-
-    console.log('%c [ validate ]-88', 'font-size:13px; background:pink; color:#bf2c9f;', validate);
 
     if (!valid) {
       ctx.status = 200;

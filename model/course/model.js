@@ -1,12 +1,12 @@
 module.exports = {
-  model: 'dashboard',
+  mode: 'dashboard',
   name: '课程系统',
   menu: [
     {
-      key: ' video',
+      key: 'video',
       name: '视频管理',
       menuType: 'module',
-      moudule: 'custom',
+      moduleType: 'custom',
       customConfig: {
         path: '/video',
       },
@@ -15,6 +15,7 @@ module.exports = {
       key: 'customer',
       name: '用户管理',
       menuType: 'module',
+      moduleType: 'custom',
       customConfig: {
         path: '/customer',
       },

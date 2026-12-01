@@ -1,5 +1,5 @@
 <template>
-  <headerContainer title="项目列表">
+  <header-container title="项目列表">
     <template #main-content>
       <div v-loading="loading">
         <div v-for="item in modelList" :key="item.model?.key">
@@ -31,33 +31,34 @@
         </div>
       </div>
     </template>
-  </headerContainer>
+  </header-container>
 </template>
 <script setup>
 import { ref, onMounted } from 'vue';
 import $curl from '$common/curl.js';
-import headerContainer from '$widgets/header-container/header-container.vue';
+// 在 JS 中，用大写开头的驼峰
+// 在 template 中，用 - 连接小写
+import HeaderContainer from '$widgets/header-container/header-container.vue';
 
-const lodding = ref(false);
+const loading = ref(false);
 
 const modelList = ref([]);
 
-const onEnter = item => {
-  console.log('onEnter', item);
-  //   uni.navigateTo({
-  //     url: `/pages/project-detail/project-detail?projectId=${item.key}`,
-  //   });
+const onEnter = projItem => {
+  const { origin } = window.location;
+
+  window.open(`${origin}/view/dashboard${projItem.homepage}`);
 };
 
 async function getModelList() {
-  lodding.value = true;
+  loading.value = true;
   const res = await $curl({
     method: 'get',
     url: '/api/project/model_list',
     errorMessages: '获取项目列表失败',
   });
 
-  lodding.value = false;
+  loading.value = false;
 
   if (!res || !res.success || !res.data) {
     return;

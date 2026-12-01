@@ -1,15 +1,25 @@
 module.exports = {
-  name: '淘宝',
-  desc: '淘宝电商系统',
-  homepage: '',
+  name: '拼多多',
+  desc: '拼多多电商系统',
+  homepage: '/schema?proj_key=pdd&key=product',
   menu: [
     {
-      key: 'order',
+      key: 'product',
       name: '商品管理（拼多多）',
+      // menuType: 'module',
+      // moduleType: 'custom',
+      // customConfig: {
+      // path: '/todo',
+      // },
     },
     {
       key: 'client',
       name: '客户管理（拼多多）',
+      moduleType: 'schema',
+      schemaConfig: {
+        api: '/api/client',
+        schema: {},
+      },
     },
     {
       key: 'data',
@@ -24,16 +34,54 @@ module.exports = {
             menuType: 'module',
             moduleType: 'custom',
             customConfig: {
-              path: '/analysis',
+              path: '/todo',
             },
           },
           {
             key: 'sider-search',
             name: '信息查询',
             moduleType: 'iframe',
+            menuType: 'module',
             iframeConfig: {
-              path: '/analysis',
+              path: 'https://www.baidu.com/',
             },
+          },
+
+          {
+            key: 'categories',
+            name: '分类数据',
+            menuType: 'group',
+            moduleType: 'iframe',
+            subMenu: [
+              {
+                key: 'category-1',
+                name: '一级分类',
+                menuType: 'module',
+                moduleType: 'custom',
+                customConfig: {
+                  path: '/todo',
+                },
+              },
+              {
+                key: 'category-2',
+                name: '二级分类',
+                menuType: 'module',
+                moduleType: 'iframe',
+                iframeConfig: {
+                  path: 'https://www.baidu.com/',
+                },
+              },
+              {
+                key: 'tags',
+                name: '标签',
+                menuType: 'module',
+                moduleType: 'schema',
+                schemaConfig: {
+                  api: '/api/client',
+                  schemaConfig: {},
+                },
+              },
+            ],
           },
         ],
       },
@@ -42,8 +90,9 @@ module.exports = {
       key: 'search',
       name: '信息查询',
       menuType: 'module',
+      moduleType: 'custom',
       customConfig: {
-        path: '/customer',
+        path: '/todo',
       },
     },
   ],

@@ -12,7 +12,7 @@ import './asserts/custom.css';
 import pinia from '$store';
 
 // 引入路由
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 
 /**
  * vue 页面主入口，用于启动 vue 应用
@@ -39,8 +39,8 @@ export default (pageComponent, { routes, libs } = {}) => {
   // 页面路由
   if (routes && routes.length) {
     const router = createRouter({
-      history: createWebHashHistory(), // 使用 hash 模式
-      routes: pageComponent.router.routes, // 路由配置
+      history: createWebHistory(), // 使用 history 模式
+      routes, // 路由配置
     });
 
     app.use(router);
