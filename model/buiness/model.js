@@ -26,12 +26,37 @@ module.exports = {
               tableOption: {
                 width: 200,
               },
+              searchOption: {
+                comType: 'dynamicSelect',
+                api: '/api/proj/product_enum/list',
+              },
             },
             price: {
               type: 'number',
               label: '商品价格',
               tableOption: {
                 width: 200,
+              },
+              searchOption: {
+                comType: 'select',
+                enumList: [
+                  {
+                    label: '全部',
+                    value: -1,
+                  },
+                  {
+                    label: '¥899',
+                    value: 1,
+                  },
+                  {
+                    label: '¥699',
+                    value: 2,
+                  },
+                  {
+                    label: '¥999',
+                    value: 3,
+                  },
+                ],
               },
             },
             inventory: {
@@ -40,12 +65,18 @@ module.exports = {
               tableOption: {
                 width: 200,
               },
+              searchOption: {
+                comType: 'input',
+              },
             },
             create_time: {
               type: 'string',
               label: '创建时间',
               tableOption: {
                 width: 300,
+              },
+              searchOption: {
+                comType: 'dateRange',
               },
             },
           },

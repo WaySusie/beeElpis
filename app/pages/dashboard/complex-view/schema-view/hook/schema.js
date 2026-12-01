@@ -7,8 +7,11 @@ export function useSchema () {
   const menuStore = useMenuStore();
 
   const api = ref('');
+  const apiParams = ref({});
   const tableSchema = ref({});
   const tableConfig = ref({});
+  const searchSchema = ref({});
+  const searchConfig = ref({});
 
   // 构造 schema Config 相关配置，输送给 schemaView 组件使用
   const buildData = function () {
@@ -28,10 +31,23 @@ export function useSchema () {
 
       tableSchema.value = {};
       tableConfig.value = undefined;
+      searchSchema.value = {};
+      searchConfig.value = undefined;
 
       nextTick(() => {
+        // 处理构造table-schema和table-config
         tableSchema.value = buildDtoSchema(configSchema.schema, 'table');
         tableConfig.value = configSchema.schema?.tableConfig;
+        // 处理构造search-schema和search-config
+        const dotSearchSchema = buildDtoSchema(configSchema.schema, 'search');
+        for (const key in dotSearchSchema.properties) {
+          if (route.query[key] !== undefined) {
+            dotSearchSchema.properties[key].searchOption.default = route.query[key];
+          }
+        }
+
+        searchSchema.value = dotSearchSchema;
+        searchConfig.value = sConfig.searchConfig;
       });
     }
   };
@@ -86,7 +102,10 @@ export function useSchema () {
 
   return {
     api,
+    apiParams,
     tableSchema,
     tableConfig,
+    searchSchema,
+    searchConfig,
   };
 }

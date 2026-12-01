@@ -53,7 +53,18 @@ import { ElTableColumn } from "element-plus"
                                 visiable: true, // 是否在表格中展示 默认为 true 枚举：true/false
 
                             }, // 字段在表格中的配置
-                            searchOption:{}, // 字段在搜索栏中的配置
+                            searchOption:{// 字段在搜索栏中的配置
+                                ...elComponentConfig, // 标准 el-component-column 配置
+                                comType: '', // 配置控件类型，枚举值：input/select/checkbox/radio/datePicker/dateTimePicker/timePicker/switch/cascader/treeSelect
+                                defaultValue: '', // 默认值
+
+                                // comType === select 时
+                                enumList: [], // 下拉框 - 枚举列表
+
+                                // comType === dynamicSelect 时
+                                api: '',
+                                
+                            }, 
                             formOption:{}, // 字段在表单中的配置
                         },
                         ...

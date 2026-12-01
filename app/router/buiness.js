@@ -3,4 +3,8 @@ module.exports = (app, router) => {
 
   router.delete('/api/proj/product', bussinessController.remove.bind(bussinessController));
   router.get('/api/proj/product/list', bussinessController.getList.bind(bussinessController));
+  router.get(
+    '/api/proj/product_enum/list',
+    bussinessController.getProjectEnumList.bind(bussinessController),
+  );
 };

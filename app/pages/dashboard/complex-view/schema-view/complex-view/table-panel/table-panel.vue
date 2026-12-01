@@ -18,6 +18,7 @@
       :schema="tableSchema"
       :buttons="tableConfig?.rowButtons ?? []"
       @operation="operationHandler"
+      :api-params="apiParams"
     ></schema-table>
   </el-card>
 </template>
@@ -30,7 +31,7 @@ import SchemaTable from '$widgets/schema-table/schema-table.vue';
 
 const emit = defineEmits(['operate']);
 
-const { api, tableSchema, tableConfig } = inject('schemaViewData');
+const { api, tableSchema, tableConfig, apiParams } = inject('schemaViewData');
 
 const schemaTableRef = ref(null);
 

@@ -114,11 +114,9 @@ const handleProjectCommand = command => {
     return;
   }
 
-  const { origin, pathname } = window.location;
+  const { host } = window.location;
 
-  window.location.replace(`${origin}${pathname}#${projectItem.homepage}`);
-
-  window.location.reload();
+  window.location.replace(`http://${host}/view/dashboard${projectItem.homepage}`);
 };
 </script>
 <style lang="less" scoped>
