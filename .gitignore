@@ -4,3 +4,5 @@ yarn.lock
 config.local.js
 app/public/dist
 .workbuddy/
+docs/beeElpis-architecture.html
+docs/beeElpis-architecture.md
