@@ -9,7 +9,11 @@
         @select="onMenuSelect"
       >
         <template v-for="item in menuStore.menuList">
-          <sub-menu :key="item.key" v-if="item.subMenu && item.subMenu.length > 0" :menuItem="item">
+          <sub-menu
+            :key="item.key"
+            v-if="item.subMenu && item.subMenu.length > 0"
+            :menu-item="item"
+          >
           </sub-menu>
           <el-menu-item v-else :index="item.key">{{ item.name }}</el-menu-item>
         </template>
@@ -27,7 +31,7 @@
             <el-dropdown-item
               :key="item.key"
               v-for="item in projectStore.projectList"
-              @command="item.key"
+              :command="item.key"
               :disabled="item.name === projName"
             >
               {{ item.name }}
@@ -47,8 +51,8 @@
 import { ref, watch, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowDown } from '@element-plus/icons-vue';
-import headerContainer from '$widgets/header-container/header-container.vue';
-import subMenu from './complex-view/sub-menu/sub-menu.vue';
+import HeaderContainer from '$widgets/header-container/header-container.vue';
+import SubMenu from './complex-view/sub-menu/sub-menu.vue';
 import { useProjectStore } from '$store/project.js';
 import { useMenuStore } from '$store/menu.js';
 
@@ -110,11 +114,9 @@ const handleProjectCommand = command => {
     return;
   }
 
-  const { origin, pathname } = window.location;
+  const { host } = window.location;
 
-  window.location.replace(`${origin}${pathname}#${projectItem.homepage}`);
-
-  window.location.reload();
+  window.location.replace(`http://${host}/view/dashboard${projectItem.homepage}`);
 };
 </script>
 <style lang="less" scoped>

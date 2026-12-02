@@ -9,7 +9,7 @@ module.exports = app => {
 
   return async (ctx, next) => {
     // 只针对 API 请求做签名校验
-    if (ctx.path.indexOf('/api') < 0) {
+    if (ctx.path.indexOf('/api/') < 0) {
       return await next();
     }
 

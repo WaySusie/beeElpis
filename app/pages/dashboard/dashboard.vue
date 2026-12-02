@@ -1,6 +1,6 @@
 <template>
   <el-config-provider :locale="zhCn">
-    <header-view :projName="projName" @menu-select="onMenuSelect">
+    <header-view :proj-name="projName" @menu-select="onMenuSelect">
       <template #main-content>
         <router-view></router-view>
       </template>
@@ -11,7 +11,7 @@
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import zhCn from 'element-plus/es/locale/lang/zh-cn';
-import headerView from './complex-view/header-view/header-view.vue';
+import HeaderView from './complex-view/header-view/header-view.vue';
 import $curl from '$common/curl.js';
 import { useProjectStore } from '$store/project.js';
 import { useMenuStore } from '$store/menu.js';
@@ -35,7 +35,8 @@ async function getProjectList() {
     method: 'get',
     url: '/api/project/list',
     query: {
-      proj_key: route.query.key,
+      proj_key: route.query.proj_key,
+      aa: 11,
     },
   });
 
@@ -69,7 +70,7 @@ async function getMenu() {
 
 // 点击菜单回调
 const onMenuSelect = menuItem => {
-  const { moduleType, key, costomConfig } = menuItem;
+  const { moduleType, key, customConfig } = menuItem;
 
   // 如果是当前页面，不处理
   if (key === route.query.key) {
@@ -80,11 +81,11 @@ const onMenuSelect = menuItem => {
     sider: '/sider',
     iframe: '/iframe',
     schema: '/schema',
-    custom: costomConfig?.path,
+    custom: customConfig?.path,
   };
 
   router.push({
-    path: pathMap[moduleType],
+    path: `/view/dashboard${pathMap[moduleType]}`,
     query: {
       key: key,
       proj_key: route.query.proj_key,
@@ -92,4 +93,8 @@ const onMenuSelect = menuItem => {
   });
 };
 </script>
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+:deep(.el-main) {
+  padding: 0;
+}
+</style>

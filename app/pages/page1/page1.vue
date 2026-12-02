@@ -19,7 +19,6 @@ console.log('page1 init');
 const tableData = ref([]);
 
 onMounted(async () => {
-  console.log('%c [ 122 ]-23', 'font-size:13px; background:pink; color:#bf2c9f;', 121);
   const res = await $curl({
     method: 'get',
     url: '/api/project/list',
