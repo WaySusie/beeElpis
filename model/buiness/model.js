@@ -23,6 +23,7 @@ module.exports = {
                 comType: 'input',
                 disabled: true,
               },
+              detailPanelOption: {},
             },
             product_name: {
               type: 'string',
@@ -41,6 +42,7 @@ module.exports = {
               editFormOption: {
                 comType: 'input',
               },
+              detailPanelOption: {},
             },
             price: {
               type: 'number',
@@ -76,6 +78,7 @@ module.exports = {
               editFormOption: {
                 comType: 'inputNumber',
               },
+              detailPanelOption: {},
             },
             inventory: {
               type: 'number',
@@ -112,6 +115,7 @@ module.exports = {
                   },
                 ],
               },
+              detailPanelOption: {},
             },
             create_time: {
               type: 'string',
@@ -122,6 +126,7 @@ module.exports = {
               searchOption: {
                 comType: 'dateRange',
               },
+              detailPanelOption: {},
             },
           },
           tableConfig: {
@@ -138,6 +143,15 @@ module.exports = {
               },
             ],
             rowButtons: [
+              {
+                label: '查看详情',
+                eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'detailPanel',
+                },
+                type: 'primary',
+                plain: true,
+              },
               {
                 label: '编辑',
                 eventKey: 'showComponent',
@@ -168,6 +182,11 @@ module.exports = {
           editForm: {
             title: '修改商品',
             saveButtonText: '修改商品',
+            mainKey: 'product_id',
+          },
+          detailPanel: {
+            title: '商品详情',
+            mainKey: 'product_id',
           },
         },
       },

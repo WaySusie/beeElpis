@@ -79,6 +79,9 @@ import { ElTableColumn } from "element-plus"
                                 // comType === select 时
                                 enumList: [], // 下拉框 - 枚举列表
                             }, 
+                            detailPanelOption:{
+                                ...elComponentConfig, // 标准 el-component 配置
+                            }
                         },
                         ...
                     },
@@ -116,17 +119,22 @@ import { ElTableColumn } from "element-plus"
                     title: '', // 表单标题
                     saveBtnText: '', // 保存按钮文本
                 },
+                // edit-form 表单相关配置
                 editForm:{
                     mainKey: '', // 表单主键字段
                     title: '', // 表单标题
                     saveBtnText: '', // 保存按钮文本
+                },
+                // 查看详情
+                detailPanel:{
+                    mainKey: '', // 表单主键字段
+                    title: '', // 表单标题
+                    saveBtnText: '', // 保存按钮文本
                 }
-                // edit-form 表单相关配置
 
                 // 支持用户动态扩展
 
-            },
-
+            },            
         },
         ...
     ],
