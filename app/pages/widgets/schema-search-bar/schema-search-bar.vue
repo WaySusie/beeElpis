@@ -40,7 +40,7 @@ const props = defineProps({
                         tableOption:{
                             ...elTableColumnConfig, // 标准 el-table-column 配置
                             toFixed: 0,
-                            visiable: true, // 是否在表格中展示 默认为 true 枚举：true/false
+                            visible: true, // 是否在表格中展示 默认为 true 枚举：true/false
 
                         }, // 字段在表格中的配置
                         searchOption:{// 字段在搜索栏中的配置

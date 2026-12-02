@@ -116,6 +116,13 @@ import { ElTableColumn } from "element-plus"
                     title: '', // 表单标题
                     saveBtnText: '', // 保存按钮文本
                 },
+                editForm:{
+                    mainKey: '', // 表单主键字段
+                    title: '', // 表单标题
+                    saveBtnText: '', // 保存按钮文本
+                }
+                // edit-form 表单相关配置
+
                 // 支持用户动态扩展
 
             },

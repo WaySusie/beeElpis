@@ -43,7 +43,7 @@ const onSearch = searchValObj => {
 
 // showComponent 展示动态组件
 const showComponent = ({ btnConfig, rowData }) => {
-  const { comName } = btnConfig.eventOption;
+  const { comName } = btnConfig.eventOption ?? {};
 
   if (!comName) {
     return;
@@ -70,7 +70,12 @@ const onTableOperate = ({ btnConfig, rowData }) => {
   }
 };
 
-const onComponentCommand = (command, data) => {};
+const onComponentCommand = data => {
+  const { event } = data;
+  if (event === 'loadTableData') {
+    tablePanelRef.value.loadTableData();
+  }
+};
 </script>
 <style lang="less" scoped>
 .schema-view {

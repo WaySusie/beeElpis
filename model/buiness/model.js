@@ -19,6 +19,10 @@ module.exports = {
                 width: 300,
                 'show-overflow-tooltip': true,
               },
+              editFormOption: {
+                comType: 'input',
+                disabled: true,
+              },
             },
             product_name: {
               type: 'string',
@@ -29,6 +33,13 @@ module.exports = {
               searchOption: {
                 comType: 'dynamicSelect',
                 api: '/api/proj/product_enum/list',
+              },
+              createFormOption: {
+                comType: 'input',
+                required: true,
+              },
+              editFormOption: {
+                comType: 'input',
               },
             },
             price: {
@@ -58,6 +69,13 @@ module.exports = {
                   },
                 ],
               },
+              createFormOption: {
+                comType: 'inputNumber',
+                // required: true,
+              },
+              editFormOption: {
+                comType: 'inputNumber',
+              },
             },
             inventory: {
               type: 'number',
@@ -67,6 +85,32 @@ module.exports = {
               },
               searchOption: {
                 comType: 'input',
+              },
+              createFormOption: {
+                comType: 'select',
+                enumList: [
+                  {
+                    value: 100,
+                    label: '100',
+                  },
+                  {
+                    value: 200,
+                    label: '200',
+                  },
+                ],
+              },
+              editFormOption: {
+                comType: 'select',
+                enumList: [
+                  {
+                    value: 100,
+                    label: '100',
+                  },
+                  {
+                    value: 200,
+                    label: '200',
+                  },
+                ],
               },
             },
             create_time: {
@@ -97,6 +141,9 @@ module.exports = {
               {
                 label: '编辑',
                 eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'editForm',
+                },
                 type: 'warning',
                 plain: true,
               },
@@ -117,6 +164,10 @@ module.exports = {
           createForm: {
             title: '新增商品',
             saveButtonText: '新增商品',
+          },
+          editForm: {
+            title: '修改商品',
+            saveButtonText: '修改商品',
           },
         },
       },

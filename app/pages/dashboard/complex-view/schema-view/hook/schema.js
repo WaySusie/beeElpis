@@ -61,7 +61,7 @@ export function useSchema () {
 
           for (const comName in componentConfig) {
             dtoComponents[comName] = {
-              schema: buildDtoSchema(configSchema, comName),
+              schema: buildDtoSchema(configSchema.schema, comName),
               config: componentConfig[comName],
             };
           }
@@ -98,8 +98,11 @@ export function useSchema () {
         }
 
         // 处理 comName Option 字段
-
-        dtoProps = Object.assign({}, dtoProps, { [`${comName}Option`]: props[`${comName}Option`] });
+        // dtoProps = Object.assign({}, dtoProps, { [`${comName}Option`]: props[`${comName}Option`] });
+        dtoProps = Object.assign({}, dtoProps, {
+          [`${comName}Option`]: props[`${comName}Option`],
+          option: props[`${comName}Option`], // 子组件统一读 option
+        });
 
         // 处理 required 字段
         const { required } = _schema;
