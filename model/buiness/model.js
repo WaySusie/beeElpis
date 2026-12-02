@@ -86,6 +86,9 @@ module.exports = {
               {
                 label: '新增',
                 eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'createForm',
+                },
                 type: 'primary',
                 plain: true,
               },
@@ -108,6 +111,12 @@ module.exports = {
                 },
               },
             ],
+          },
+        },
+        componentConfig: {
+          createForm: {
+            title: '新增商品',
+            saveButtonText: '新增商品',
           },
         },
       },

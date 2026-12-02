@@ -81,7 +81,8 @@ import { ElTableColumn } from "element-plus"
                             }, 
                         },
                         ...
-                    }
+                    },
+                    required: [], // 必填字段
                 }, 
             }, 
             tableConfig:{ // table 相关配置
