@@ -18,7 +18,9 @@ Object.keys(webpackBaseConfig.entry).forEach(key => {
       // 主入口文件
       webpackBaseConfig.entry[key],
       // hmr 更新入口，官方指定的 hmr 路径
-      `webpack-hot-middleware/client?path=http://${DEV_SERVER_CONFIG.HOST}:${DEV_SERVER_CONFIG.PORT}/${DEV_SERVER_CONFIG.HRM_PATH}&timeout=${DEV_SERVER_CONFIG.TIMEOUT}&reload=true`,
+      `${require.resolve('webpack-hot-middleware/client')}?path=http://${DEV_SERVER_CONFIG.HOST}:${
+        DEV_SERVER_CONFIG.PORT
+      }/${DEV_SERVER_CONFIG.HRM_PATH}&timeout=${DEV_SERVER_CONFIG.TIMEOUT}&reload=true`,
     ];
   }
 });

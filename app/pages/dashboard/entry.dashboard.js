@@ -1,5 +1,5 @@
-import boot from '$pages/boot.js';
-import dashboardList from '$pages/dashboard/dashboard.vue';
+import boot from '$elipsPages/boot.js';
+import dashboardList from '$elipsPages/dashboard/dashboard.vue';
 
 const routes = [];
 

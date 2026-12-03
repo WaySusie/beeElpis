@@ -8,7 +8,7 @@
 
 <script setup>
 import { ref } from 'vue';
-// import utils from '$common/utils';
+// import utils from '$elipsCommon/utils';
 
 const content = ref('');
 

@@ -19,9 +19,9 @@
 </template>
 <script setup>
 import { ref, inject } from 'vue';
-import $curl from '$common/curl';
+import $curl from '$elipsCommon/curl';
 import { ElNotification } from 'element-plus';
-import SchemaForm from '$widgets/schema-form/schema-form.vue';
+import SchemaForm from '$elipsWidgets/schema-form/schema-form.vue';
 
 // 接受的参数
 const { components, api } = inject('schemaViewData');

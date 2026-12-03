@@ -25,9 +25,9 @@
 <script setup>
 import { ref, inject } from 'vue';
 import { ElMessageBox, ElNotification } from 'element-plus';
-import $curl from '$common/curl.js';
-import SchemaTable from '$widgets/schema-table/schema-table.vue';
-// import SearchPanel from '$widgets/search-panel/search-panel.vue';
+import $curl from '$elipsCommon/curl.js';
+import SchemaTable from '$elipsWidgets/schema-table/schema-table.vue';
+// import SearchPanel from '$elipsWidgets/search-panel/search-panel.vue';
 
 const emit = defineEmits(['operate']);
 

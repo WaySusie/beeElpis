@@ -1,6 +1,6 @@
 import { ref, watch, onMounted, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
-import { useMenuStore } from '$store/menu.js';
+import { useMenuStore } from '$elipsStore/menu.js';
 
 export function useSchema () {
   const route = useRoute();

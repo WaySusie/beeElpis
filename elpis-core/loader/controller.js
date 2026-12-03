@@ -18,16 +18,38 @@ const { sep } = path;
  *
  */
 module.exports = app => {
-  // 读取app/controller/**/**.js
-  const controllerPath = path.resolve(app.businessPath, `.${sep}controller`);
-
-  // 提取所有的文件
-  const fileList = glob.sync(path.resolve(controllerPath, `.${sep}**${sep}**.js`));
-
-  // 遍历所有文件目录，把内容加载到app.controller下
   const controllers = {};
 
-  fileList.forEach(file => {
+  // 读取 业务/app/controller/**/**.js
+  const businesControllerPath = path.resolve(app.businessPath, `.${sep}controller`);
+  // 提取所有的文件
+  const businesFileList = glob.sync(path.resolve(businesControllerPath, `.${sep}**${sep}**.js`));
+  console.log(
+    '%c [ businesFileList ]-27',
+    'font-size:13px; background:pink; color:#bf2c9f;',
+    businesFileList,
+  );
+
+  businesFileList.forEach(file => {
+    handlerFile(file);
+  });
+
+  // 读取 elpis/app/controller/**/**.js
+  const elpisControllerPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}controller`);
+  // 提取所有的文件
+  const elpisFileList = glob.sync(path.resolve(elpisControllerPath, `.${sep}**${sep}**.js`));
+  console.log(
+    '%c [ elpisFileList ]-41',
+    'font-size:13px; background:pink; color:#bf2c9f;',
+    elpisFileList,
+  );
+
+  elpisFileList.forEach(file => {
+    handlerFile(file);
+  });
+
+  // 遍历所有文件目录，把内容加载到app.controller下
+  function handlerFile (file) {
     // 提取文件名称
     let fileName = path.resolve(file);
 
@@ -55,7 +77,7 @@ module.exports = app => {
         tempController = tempController[fileNames[i]];
       }
     }
-  });
+  }
 
   // 挂载
   app.controller = controllers;

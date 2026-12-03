@@ -1,4 +1,4 @@
-import boot from '$pages/boot.js';
-import page2 from '$pages/page2/page2.vue';
+import boot from '$elipsPages/boot.js';
+import page2 from '$elipsPages/page2/page2.vue';
 
 boot(page2);

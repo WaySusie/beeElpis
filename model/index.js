@@ -52,7 +52,7 @@ module.exports = app => {
   const modelList = [];
 
   // 遍历当前文件夹，构造模型数据结构，挂载到 modelList 上
-  const modelPath = path.join(app.baseDir, `.${sep}model`);
+  const modelPath = path.join(process.cwd(), `.${sep}model`);
 
   const fileList = glob.sync(path.resolve(modelPath, `.${sep}**${sep}**.js`));
 

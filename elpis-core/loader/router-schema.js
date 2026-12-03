@@ -21,20 +21,32 @@ const { sep } = path;
 
  */
 module.exports = app => {
-  // 读取app/routerSchema/**/**.js
-  const routerSchemaPath = path.resolve(app.businessPath, `.${sep}router-schema`);
-  // 提取所有的文件
-  const fileList = glob.sync(path.resolve(routerSchemaPath, `.${sep}**${sep}**.js`));
-
-  // 注册所有 routerSchema，使得可以 ’app.routerSchema' 这样访问
   let routerSchemas = {};
 
-  fileList.forEach(file => {
+  // 读取 业务 app/routerSchema/**/**.js
+  const businesRouterSchemaPath = path.resolve(app.businessPath, `.${sep}router-schema`);
+  // 提取所有的文件
+  const businesFileList = glob.sync(path.resolve(businesRouterSchemaPath, `.${sep}**${sep}**.js`));
+
+  businesFileList.forEach(file => {
+    registerRouterSchema(file);
+  });
+
+  // 读取 elpis/app/routerSchema/**/**.js
+  const elpisRouterSchemaPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}router-schema`);
+  // 提取所有的文件
+  const elpisFileList = glob.sync(path.resolve(elpisRouterSchemaPath, `.${sep}**${sep}**.js`));
+  elpisFileList.forEach(file => {
+    registerRouterSchema(file);
+  });
+
+  // 注册所有 routerSchema，使得可以 ’app.routerSchema' 这样访问
+  function registerRouterSchema (file) {
     routerSchemas = {
       ...routerSchemas,
       ...require(path.resolve(file)),
     };
-  });
+  }
 
   app.routerSchema = routerSchemas;
 };

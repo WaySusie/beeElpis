@@ -11,7 +11,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import $curl from '$common/curl';
+import $curl from '$elipsCommon/curl';
 
 const content = ref('');
 console.log('page1 init');
