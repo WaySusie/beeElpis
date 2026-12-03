@@ -19,6 +19,11 @@ module.exports = {
                 width: 300,
                 'show-overflow-tooltip': true,
               },
+              editFormOption: {
+                comType: 'input',
+                disabled: true,
+              },
+              detailPanelOption: {},
             },
             product_name: {
               type: 'string',
@@ -30,6 +35,14 @@ module.exports = {
                 comType: 'dynamicSelect',
                 api: '/api/proj/product_enum/list',
               },
+              createFormOption: {
+                comType: 'input',
+                required: true,
+              },
+              editFormOption: {
+                comType: 'input',
+              },
+              detailPanelOption: {},
             },
             price: {
               type: 'number',
@@ -58,6 +71,14 @@ module.exports = {
                   },
                 ],
               },
+              createFormOption: {
+                comType: 'inputNumber',
+                // required: true,
+              },
+              editFormOption: {
+                comType: 'inputNumber',
+              },
+              detailPanelOption: {},
             },
             inventory: {
               type: 'number',
@@ -68,6 +89,33 @@ module.exports = {
               searchOption: {
                 comType: 'input',
               },
+              createFormOption: {
+                comType: 'select',
+                enumList: [
+                  {
+                    value: 100,
+                    label: '100',
+                  },
+                  {
+                    value: 200,
+                    label: '200',
+                  },
+                ],
+              },
+              editFormOption: {
+                comType: 'select',
+                enumList: [
+                  {
+                    value: 100,
+                    label: '100',
+                  },
+                  {
+                    value: 200,
+                    label: '200',
+                  },
+                ],
+              },
+              detailPanelOption: {},
             },
             create_time: {
               type: 'string',
@@ -78,6 +126,7 @@ module.exports = {
               searchOption: {
                 comType: 'dateRange',
               },
+              detailPanelOption: {},
             },
           },
           tableConfig: {
@@ -86,14 +135,29 @@ module.exports = {
               {
                 label: '新增',
                 eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'createForm',
+                },
                 type: 'primary',
                 plain: true,
               },
             ],
             rowButtons: [
               {
+                label: '查看详情',
+                eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'detailPanel',
+                },
+                type: 'primary',
+                plain: true,
+              },
+              {
                 label: '编辑',
                 eventKey: 'showComponent',
+                eventOption: {
+                  comName: 'editForm',
+                },
                 type: 'warning',
                 plain: true,
               },
@@ -108,6 +172,21 @@ module.exports = {
                 },
               },
             ],
+          },
+        },
+        componentConfig: {
+          createForm: {
+            title: '新增商品',
+            saveButtonText: '新增商品',
+          },
+          editForm: {
+            title: '修改商品',
+            saveButtonText: '修改商品',
+            mainKey: 'product_id',
+          },
+          detailPanel: {
+            title: '商品详情',
+            mainKey: 'product_id',
           },
         },
       },

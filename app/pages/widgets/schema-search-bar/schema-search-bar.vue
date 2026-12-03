@@ -8,7 +8,7 @@
     >
       <!-- 展示子组件 -->
       <component
-        :ref="handleSearchComList"
+        ref="searchComList"
         :is="SearchItemConfig[schemaItem.searchOption.comType].component"
         :schemaKey="key"
         :schema="schemaItem"
@@ -40,7 +40,7 @@ const props = defineProps({
                         tableOption:{
                             ...elTableColumnConfig, // 标准 el-table-column 配置
                             toFixed: 0,
-                            visiable: true, // 是否在表格中展示 默认为 true 枚举：true/false
+                            visible: true, // 是否在表格中展示 默认为 true 枚举：true/false
 
                         }, // 字段在表格中的配置
                         searchOption:{// 字段在搜索栏中的配置
@@ -63,9 +63,6 @@ const { schema } = toRefs(props);
 const emit = defineEmits(['load', 'search', 'reset']);
 
 const searchComList = ref([]);
-const handleSearchComList = el => {
-  searchComList.value.push(el);
-};
 
 const getValue = () => {
   let dtoObj = {};

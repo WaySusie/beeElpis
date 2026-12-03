@@ -9,9 +9,11 @@ export function useSchema () {
   const api = ref('');
   const apiParams = ref({});
   const tableSchema = ref({});
-  const tableConfig = ref({});
+  const tableConfig = ref();
   const searchSchema = ref({});
-  const searchConfig = ref({});
+  const searchConfig = ref();
+
+  const components = ref({});
 
   // 构造 schema Config 相关配置，输送给 schemaView 组件使用
   const buildData = function () {
@@ -33,6 +35,8 @@ export function useSchema () {
       tableConfig.value = undefined;
       searchSchema.value = {};
       searchConfig.value = undefined;
+      // comSchema.value = {};
+      // comConfig.value = undefined;
 
       nextTick(() => {
         // 处理构造table-schema和table-config
@@ -48,6 +52,22 @@ export function useSchema () {
 
         searchSchema.value = dotSearchSchema;
         searchConfig.value = sConfig.searchConfig;
+
+        // 构造component = { key: { schema, config } }
+        const { componentConfig } = sConfig;
+
+        if (componentConfig && Object.keys(componentConfig).length > 0) {
+          const dtoComponents = {};
+
+          for (const comName in componentConfig) {
+            dtoComponents[comName] = {
+              schema: buildDtoSchema(configSchema.schema, comName),
+              config: componentConfig[comName],
+            };
+          }
+
+          components.value = dtoComponents;
+        }
       });
     }
   };
@@ -78,8 +98,17 @@ export function useSchema () {
         }
 
         // 处理 comName Option 字段
+        // dtoProps = Object.assign({}, dtoProps, { [`${comName}Option`]: props[`${comName}Option`] });
+        dtoProps = Object.assign({}, dtoProps, {
+          [`${comName}Option`]: props[`${comName}Option`],
+          option: props[`${comName}Option`], // 子组件统一读 option
+        });
 
-        dtoProps = Object.assign({}, dtoProps, { [`${comName}Option`]: props[`${comName}Option`] });
+        // 处理 required 字段
+        const { required } = _schema;
+        if (required && required.find(pk => pk === key)) {
+          dtoProps.options.required = true;
+        }
 
         dtoSchema.properties[key] = dtoProps;
       }
@@ -107,5 +136,6 @@ export function useSchema () {
     tableConfig,
     searchSchema,
     searchConfig,
+    components,
   };
 }
