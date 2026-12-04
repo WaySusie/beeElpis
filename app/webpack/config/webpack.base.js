@@ -4,6 +4,7 @@
 const glob = require('glob');
 const path = require('path');
 const webpack = require('webpack');
+const fs = require('fs');
 const webpackMerge = require('webpack-merge');
 const { VueLoaderPlugin } = require('vue-loader');
 const htmlWebpackPlugin = require('html-webpack-plugin');
@@ -124,41 +125,88 @@ module.exports = webpackMerge.smart(
     // 配置模块如何被解析（定义 webpack 在打包时，如何找到并解析 具体模块的路径）
     resolve: {
       extensions: ['.js', '.less', '.vue', '.css'], // 解析模块时，可以省略的扩展名
-      alias: {
-        vue: require.resolve('vue'),
-        '@babel/runtime/helpers/asyncToGenerator': require.resolve(
-          '@babel/runtime/helpers/asyncToGenerator',
-        ),
-        '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
-        $elipsPages: path.resolve(__dirname, '../../pages'),
-        $elipsCommon: path.resolve(__dirname, '../../pages/common'),
-        $elipsCurl: path.resolve(__dirname, '../../pages/common/curl.js'),
-        $elipsUtils: path.resolve(__dirname, '../../pages/common/utils.js'),
-        $elipsWidgets: path.resolve(__dirname, '../../pages/widgets'),
-        $elipsHeaderContainer: path.resolve(
-          __dirname,
-          '../../pages/widgets/header-container/header-container.vue',
-        ),
+      alias: (() => {
+        const aliasMap = {};
 
-        $elipsSiderContainer: path.resolve(
-          __dirname,
-          '../../pages/widgets/sider-container/sider-container.vue',
-        ),
-        $elipsSchemaTable: path.resolve(
-          __dirname,
-          '../../pages/widgets/schema-table/schema-table.vue',
-        ),
-        $elipsSchemaForm: path.resolve(
-          __dirname,
-          '../../pages/widgets/schema-form/schema-form.vue',
-        ),
-        $elipsSchemaSearchBar: path.resolve(
-          __dirname,
-          '../../pages/widgets/schema-search-bar/schema-item-config.js',
-        ),
-        $elipsStore: path.resolve(__dirname, '../../pages/store'),
-        $elipsBoot: path.resolve(__dirname, '../../pages/boot.js'),
-      },
+        const blankModulePath = path.resolve(__dirname, '../libs/blank.js');
+
+        // 添加一个空模块，用于处理未找到的模块
+        // dashboard 路由扩展配置
+        const bussinessDashboardConfigRouterPath = path.resolve(
+          process.cwd(),
+          './app/pages/dashboard/router.js',
+        );
+
+        aliasMap['$bussinessDashboardConfigRouterPath'] = fs.existsSync(
+          bussinessDashboardConfigRouterPath,
+        )
+          ? bussinessDashboardConfigRouterPath
+          : blankModulePath;
+
+        // schema-view component 扩展配置
+        const BussinessComponentConfig = path.resolve(
+          process.cwd(),
+          './app/pages/dashboard/complex-view/schema-view/components/component-config.js',
+        );
+        aliasMap['$bussinessComponentConfig'] = fs.existsSync(BussinessComponentConfig)
+          ? BussinessComponentConfig
+          : blankModulePath;
+
+        // schema-form component 扩展配置
+        const BussinessFormItemConfig = path.resolve(
+          process.cwd(),
+          './app/pages/widgets/schema-form/form-item-config.js',
+        );
+        aliasMap['$bussinessFormItemConfig'] = fs.existsSync(BussinessFormItemConfig)
+          ? BussinessFormItemConfig
+          : blankModulePath;
+
+        // schema-search-bar 扩展配置
+        const BussinessSearchItemConfig = path.resolve(
+          process.cwd(),
+          './app/pages/widgets/schema-search-bar/schema-item-config.js',
+        );
+        aliasMap['$bussinessSearchItemConfig'] = fs.existsSync(BussinessSearchItemConfig)
+          ? BussinessSearchItemConfig
+          : blankModulePath;
+
+        return {
+          vue: require.resolve('vue'),
+          '@babel/runtime/helpers/asyncToGenerator': require.resolve(
+            '@babel/runtime/helpers/asyncToGenerator',
+          ),
+          '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
+          $elipsPages: path.resolve(__dirname, '../../pages'),
+          $elipsCommon: path.resolve(__dirname, '../../pages/common'),
+          $elipsCurl: path.resolve(__dirname, '../../pages/common/curl.js'),
+          $elipsUtils: path.resolve(__dirname, '../../pages/common/utils.js'),
+          $elipsWidgets: path.resolve(__dirname, '../../pages/widgets'),
+          $elipsHeaderContainer: path.resolve(
+            __dirname,
+            '../../pages/widgets/header-container/header-container.vue',
+          ),
+
+          $elipsSiderContainer: path.resolve(
+            __dirname,
+            '../../pages/widgets/sider-container/sider-container.vue',
+          ),
+          $elipsSchemaTable: path.resolve(
+            __dirname,
+            '../../pages/widgets/schema-table/schema-table.vue',
+          ),
+          $elipsSchemaForm: path.resolve(
+            __dirname,
+            '../../pages/widgets/schema-form/schema-form.vue',
+          ),
+          $elipsSchemaSearchBar: path.resolve(
+            __dirname,
+            '../../pages/widgets/schema-search-bar/schema-item-config.js',
+          ),
+          $elipsStore: path.resolve(__dirname, '../../pages/store'),
+          $elipsBoot: path.resolve(__dirname, '../../pages/boot.js'),
+          ...aliasMap,
+        };
+      })(),
     },
     // 配置 Webpack 插件
     plugins: [
