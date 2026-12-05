@@ -33,7 +33,7 @@ module.exports = app => {
     };
   } catch (e) {
     // throw new Error('config.default.js is required');
-    console.log('config.default.js is required');
+    console.log(' [exception] default.config file is exception');
   }
 
   //   获取env.config
@@ -48,7 +48,7 @@ module.exports = app => {
     }
   } catch (e) {
     // throw new Error('[exception] there is no env config file');
-    console.log('[exception] there is no env config file');
+    console.log('[exception] no env config file exception');
   }
 
   // 覆盖并加载 config 配置

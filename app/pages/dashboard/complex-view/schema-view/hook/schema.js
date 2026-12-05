@@ -41,7 +41,7 @@ export function useSchema () {
       nextTick(() => {
         // 处理构造table-schema和table-config
         tableSchema.value = buildDtoSchema(configSchema.schema, 'table');
-        tableConfig.value = configSchema.schema?.tableConfig;
+        tableConfig.value = configSchema.tableConfig || configSchema.schema?.tableConfig;
         // 处理构造search-schema和search-config
         const dotSearchSchema = buildDtoSchema(configSchema.schema, 'search');
         for (const key in dotSearchSchema.properties) {
@@ -107,7 +107,7 @@ export function useSchema () {
         // 处理 required 字段
         const { required } = _schema;
         if (required && required.find(pk => pk === key)) {
-          dtoProps.options.required = true;
+          dtoProps.option.required = true;
         }
 
         dtoSchema.properties[key] = dtoProps;

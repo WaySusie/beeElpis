@@ -7,7 +7,7 @@
         :key="item.eventKey"
         v-bind="item"
         @click="operationHandler({ btnConfig: item })"
-        >新增商品</el-button
+        >{{ item.label }}</el-button
       >
     </el-row>
 

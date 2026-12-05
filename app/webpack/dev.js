@@ -20,7 +20,7 @@ module.exports = () => {
   const compiler = webpack(webpackConfig);
 
   // 指定静态文件目录
-  app.use(express.static(path.join(__dirname, '../public/dist/')));
+  app.use(express.static(path.resolve(process.cwd(), 'app/public/dist/')));
 
   // 引用 devMiddleware中间件（监控文件改动）
   app.use(

@@ -15,7 +15,7 @@ module.exports = app => {
 
       if (message && message.indexOf('template not found') > -1) {
         ctx.status = 302; // 临时重定向
-        ctx.redirect(`${app.options?.homepage}`);
+        ctx.redirect(app.options?.homePage || '/');
         return;
       }
 

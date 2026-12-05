@@ -94,7 +94,7 @@ const onSave = async () => {
   loading.value = true;
 
   const res = await $curl({
-    method: 'post',
+    method: 'put',
     url: api.value,
     data: {
       ...data,

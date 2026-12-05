@@ -9,6 +9,9 @@ const FormItemConfig = {
   input: {
     component: input,
   },
+  textarea: {
+    component: input,
+  },
   select: {
     component: select,
   },

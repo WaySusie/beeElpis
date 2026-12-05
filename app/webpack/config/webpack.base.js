@@ -176,6 +176,7 @@ module.exports = webpackMerge.smart(
             '@babel/runtime/helpers/asyncToGenerator',
           ),
           '@babel/runtime/regenerator': require.resolve('@babel/runtime/regenerator'),
+
           $elipsPages: path.resolve(__dirname, '../../pages'),
           $elipsCommon: path.resolve(__dirname, '../../pages/common'),
           $elipsCurl: path.resolve(__dirname, '../../pages/common/curl.js'),
