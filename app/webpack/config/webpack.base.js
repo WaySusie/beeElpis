@@ -128,7 +128,7 @@ module.exports = webpackMerge.smart(
       alias: (() => {
         const aliasMap = {};
 
-        const blankModulePath = path.resolve(__dirname, '../libs/blank.js');
+        const blankModulePath = path.resolve(__dirname, './libs/blank.js');
 
         // 添加一个空模块，用于处理未找到的模块
         // dashboard 路由扩展配置

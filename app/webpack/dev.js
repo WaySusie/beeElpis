@@ -57,7 +57,7 @@ module.exports = () => {
   consoler.info('请等待 webpack 初次构建完成提示......');
 
   // 启动devserver服务
-  const port = DEV_SERVER_CONFIG.PORT;
+  const port = DEV_SERVER_CONFIG.PORT || 2026;
 
   app.listen(port, () => {
     console.log(`app is listening on port ${port}`);
