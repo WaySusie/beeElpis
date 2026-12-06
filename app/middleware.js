@@ -1,9 +1,10 @@
 const path = require('path');
 
 module.exports = app => {
-  // 设置静态资源目录
+  // 业务 app/public 优先，框架自带的 /static（logo、normalize.css）作为兜底
   const KoaStatic = require('koa-static');
   app.use(KoaStatic(path.resolve(process.cwd(), './app/public')));
+  app.use(KoaStatic(path.resolve(__dirname, './public')));
 
   const koaNunjucks = require('koa-nunjucks-2');
 

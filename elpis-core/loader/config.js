@@ -17,31 +17,38 @@ const { sep } = path;
  *
  */
 module.exports = app => {
-  // 找到congfig/ 目录
-  const configPath = path.resolve(app.baseDir, `.${sep}config`);
+  // elpis-config 目录及相关文件
+  const elpisConfigPath = path.resolve(__dirname, `..${sep}..${sep}config`);
+  let defaultConfig = require(path.resolve(elpisConfigPath, `.${sep}config.default.js`));
 
-  // 获取default.config.js
-  let defaultConfig = {};
+  // 找到congfig/ 目录
+  const businesConfigPath = path.resolve(process.cwd(), `.${sep}config`);
+
+  // 获取 业务 目录及相关配置
+  // let defaultConfig = {};
   try {
-    defaultConfig = require(path.resolve(configPath, `.${sep}config.default.js`));
+    defaultConfig = {
+      ...defaultConfig,
+      ...require(path.resolve(businesConfigPath, `.${sep}config.default.js`)),
+    };
   } catch (e) {
     // throw new Error('config.default.js is required');
-    console.log('config.default.js is required');
+    console.log(' [exception] default.config file is exception');
   }
 
   //   获取env.config
   let envConfig = {};
   try {
     if (app.env.isLocal) {
-      envConfig = require(path.resolve(configPath, `.${sep}config.local.js`));
+      envConfig = require(path.resolve(businesConfigPath, `.${sep}config.local.js`));
     } else if (app.env.isBeta) {
-      envConfig = require(path.resolve(configPath, `.${sep}config.beta.js`));
+      envConfig = require(path.resolve(businesConfigPath, `.${sep}config.beta.js`));
     } else if (app.env.isProd) {
-      envConfig = require(path.resolve(configPath, `.${sep}config.prod.js`));
+      envConfig = require(path.resolve(businesConfigPath, `.${sep}config.prod.js`));
     }
   } catch (e) {
     // throw new Error('[exception] there is no env config file');
-    console.log('[exception] there is no env config file');
+    console.log('[exception] no env config file exception');
   }
 
   // 覆盖并加载 config 配置

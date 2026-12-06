@@ -1,176 +1,301 @@
-### beeElpis PixelForge
-企业级全栈框架
+# beeElpis
 
-### model 配置
+一个企业级全栈应用框架。基于 Koa + webpack + Vue 3，通过 DSL 配置驱动后台页面；业务仓（如 beeElpis-demo）通过约定目录扩展框架能力。
+
+包名：`@janice_wei/beeelpis`，入口为仓库根目录的 `index.js`。
+
+## 安装与依赖
+
+### 克隆后在本仓库安装
+
+从 Git 拉取代码后，在 beeElpis 仓库根目录安装依赖（`node_modules` 不会提交，需本地自行安装）：
+
+```bash
+git clone git@github.com:WaySusie/beeElpis.git
+cd beeElpis
+npm install
+```
+
+### 在业务项目中安装
+
+业务项目通过 npm 依赖本包时，在**业务项目根目录**执行：
+
+```bash
+npm install @janice_wei/beeelpis
+```
+
+若尚未发布到 npm，可在业务项目的 `package.json` 里用 Git 地址等形式声明依赖，再执行 `npm install`。
+
+### 本地联调（npm link）
+
+改 beeElpis 源码时，希望业务项目立刻用到当前目录的版本，可以用 npm link：
+
+1. 在 beeElpis 仓库根目录（需已 `npm install`）：
+
+```bash
+cd /path/to/beeElpis
+npm install
+npm link
+```
+
+会在全局注册包名 `@janice_wei/beeelpis`，指向当前目录。
+
+2. 在业务项目根目录：
+
+```bash
+cd /path/to/beeElpis-demo
+npm link @janice_wei/beeelpis
+```
+
+之后业务项目 `require('@janice_wei/beeelpis')` 会解析到本地 beeElpis 目录；修改 beeElpis 后重启业务进程即可验证（前端构建若带缓存，必要时清缓存或重新构建）。
+
+取消 link，恢复 registry / lockfile 里的正式依赖：
+
+```bash
+# 业务项目
+cd /path/to/beeElpis-demo
+npm unlink @janice_wei/beeelpis
+npm install
+
+# beeElpis 仓库（可选，取消全局 link）
+cd /path/to/beeElpis
+npm unlink
+```
+
+注意：link 期间业务项目的 `node_modules/@janice_wei/beeelpis` 是指向本地的符号链接；提交代码时不要误把 link 状态当成已发布版本。
+
+## 常用命令
+
+在 beeElpis 仓库根目录：
+
+| 命令 | 说明 |
+|------|------|
+| `npm install` | 安装依赖 |
+| `npm link` | 将 `@janice_wei/beeelpis` 注册到全局，供其他项目 `npm link @janice_wei/beeelpis` |
+| `npm run lint` | ESLint 检查（提交前 ghooks 也会跑） |
+| `npm test` | 运行 Mocha 测试（`_ENV=local`） |
+| `npm run dev` | `_ENV=local` 启动 Koa 服务（nodemon） |
+| `npm run build:dev` | webpack devServer，出脚本 / HMR |
+| `npm run build:prod` | webpack 生产构建，产物落 `app/public/dist/prod` |
+
+## 本地配置与忽略项
+
+`.gitignore` 中常见忽略：
+
+- `node_modules` — 依赖目录，用 `npm install` 生成
+- `config.local.js` — 本地私有配置，可复制 `config/config.default.js` 思路自行添加
+- `app/public/dist` — 前端构建产物
+- `dist` — 构建产物
+
+## model 配置
 
 ```javascript
 {
- mode: "dashboard", // 模版类型，不同模版类型对应不一样的模版数据结构
- name: "", // 名称
- desc: "", // 描述
- icon: "", // icon
- homePage: "", // 首页
- // 头部菜单
- menu: [
-   {
-     key: "", // 菜单唯一描述
-     name: "", // 菜单名称
-     menuType: "", // 枚举值 :group / module
-     // 当menuType ==group 时 ，可填
-     subMenu: [
-       {
-         key: "", // 菜单唯一描述
-         name: "", // 菜单名称
-         menuType: "",
-         moduleType: "",
-         siderConfig: {
-           menu: [...menu],
-         },
-         iframeConfig: {},
-         customConfig: {},
-         schemaConfig: {},
-         ...menu, // group
-         // 可递归menuItem
-       },
-     ],
-     //menuType == module 可填
-     moduleType: "", // 枚举值 ：sider/iframe/custom/schema
+  mode: 'dashboard', // 模版类型，不同模版类型对应不一样的模版数据结构
+  name: '', // 名称
+  desc: '', // 描述
+  icon: '', // icon
+  homePage: '', // 首页(项目配置)
+  // 头部菜单
+  menu: [{
+    key: '', // 菜单唯一描述，
+    name: '', // 菜单名称
+    menuType: '', // 枚举值：group / module
 
-     // moduleType == sider
-     siderConfig: {
-       menu: [
-         {
-           key: "", // 菜单唯一描述
-           name: "", // 菜单名称
-           menuType: "",
-           moduleType: "", // 枚举值 ：iframe/custom/schema
-           iframeConfig: {},
-           customConfig: {},
-           schemaConfig: {},
-           subMenu: [...menu], // group
-           // 可递归menuItem
-         },
-       ],
-     },
-     iframeConfig: {},
-     customConfig: {},
-     schemaConfig: {
-       api: "", // 数据源 遵循 RESTFUL规范
-       schema: {
-         // 板块数据结构
-         type: "object",
-         properties: {
-           key: {
-             ...schema, // 标准 schema 配置
-             type: "", // 字段类型
-             label: "", // 字段的中文名
-             // 字段在table中的相关配置
-             tableOption: {
-               ...elTableColumnConfig, // el-table-column配置
-               visible: true, // 默认true ,（false ，表示不在表单中显示）
-             },
-             // 字段在search-bar 中的配置
-             searchOpion: {
-               ...elementComponentConfig, // el-component 配置
-               comType: "", // 配置组件类型 input/select/time
-               default: "", // 默认值
+    // 当 menuType == group 时，可填
+    subMenu: [{
+      // 可递归 menuItem
+    }, ...],
 
-               // comType==="select"
-               enumList: [{ label: "", value: "" }],
+    // 当 menuType == module 时，可填
+    moduleType: '', // 枚举值：sider/iframe/custom/schema
 
-               // comType==="dynamicSelect"
-               api: "",
-             },
-             // 对应componentConfig
-             createFormOption: {
-               ...elementComponentConfig, // el-component 配置
-               comType: "",
-               visible: true,
-               disabled: false,
-               default: "", // 默认值
-             },
-             editFormOption: {
-               ...elementComponentConfig, // el-component 配置
-               comType: "",
-               visible: true,
-               disabled: false,
-               default: "", // 默认值
-             },
-             detailPanel: {
-               ...elementComponentConfig, // el-component 配置
-             },
-           },
-         },
-       },
-       tableConfig: {
-         headerButtons: [
-           {
-             label: "", // 按钮中文名
-             eventKey: "", // 按钮事件名
-             eventOption: {}, // 按钮事件具体配置
-             ...elButtonConfig, // 标准el-button配置
-           },
-         ],
-         rowButtons: [
-           {
-             label: "", // 按钮中文名
-             eventKey: "", // 按钮事件名
-             eventOption: {
-               //   eventKey==='showComponent'
-               comName: "",
-               // eventKey === 'remove'
-               params: {
-                 // 为schema::-时，读取当前行实际值 ，否则为固定值
-                 parmaKay: "schema::",
-                 parmaKay: "xxxx",
-               },
-             }, // 按钮事件具体配置
-             ...elButtonConfig, // 标准el-button配置
-           },
-         ],
-       }, // table 相关配置
-       searchConfig: {}, // search-bar 相关配置
-       componentConfig: {
-         createForm: {
-           title: "", //表单标题
-           saveBtnText: "", // 保存按钮文本
-         },
-         editForm: {
-           mainKey: "", // 表单主键 获取表单信息
-           title: "", //表单标题
-           saveBtnText: "", // 保存按钮文本
-         },
-         detailPanel: {},
-       }, // 模块组件
-     },
-   },
- ],
-};
+    // 当 moduleType == sider 时
+    siderConfig: {
+      menu: [{
+        // 可递归 menuItem(除 moduleType === sider)
+      }, ...]
+    },
+
+    // 当 moduleType == iframe 时
+    iframeConfig: {
+      path: '', // iframe 路径
+    },
+
+    // 当 moduleType == custom 时
+    customConfig: {
+      path: '', // 自定义路由路径
+    },
+
+    // 当 moduleType == schema 时
+    schemaConfig: {
+      api: '', // 数据源API（遵循 RESTFUL 规范）
+      schema: { // 板块数据结构
+        type: 'object',
+        properties: {
+          key: {
+            ...schema, // 标准 schema 配置
+            type: '', // 字段类型
+            label: '', // 字段的中文名
+            // 字段在 table 中的相关配置
+            tableOption: {
+              ...elTableColumnConfig, // 标准 el-table-column 配置
+              toFixed: 0, // 保留小数点后几位
+              visible: true, // 默认为 true（false 时，表示不在表格中显示）
+            },
+            // 字段在 search-bar 中的相关配置
+            searchOption: {
+              ...eleComponentConfig, // 标准 el-component-column 配置
+              comType: '', // 配置组件类型 input/select/.....
+              default: '', // 默认值
+
+              // comType === 'select'
+              enumList: [], // 下拉框可选项
+
+              // comType === 'dynamicSelect'
+              api: ''
+            },
+            // 字段在不同动态 component 中的相关配置，前缀对应 componentConfig 中的键值
+            // 如：componentConfig.createForm，这里对应 createFormOption
+            // 字段在 createForm 中相关配置
+            createFormOption: {
+              ...eleComponentConfig, // 标准 el-component 配置
+              comType: '', // 控件类型 input/select/input-number
+              visible: true, // 是否展示 (true/false)，默认为 true
+              disabled: false, // 是否禁用 (true/false)，默认为 false
+              default: '', // 默认值
+
+              // comType === 'select' 时生效
+              enumList: [] // 枚举列表
+            },
+            // 字段在 editForm 表单中的相关配置
+            editFormOption: {
+              ...eleComponentConfig, // 标准 el-component 配置
+              comType: '', // 控件类型 input/select/input-number
+              visible: true, // 是否展示 (true/false)，默认为 true
+              disabled: false, // 是否禁用 (true/false)，默认为 false
+              default: '', // 默认值
+
+              // comType === 'select' 时生效
+              enumList: [] // 枚举列表
+            },
+            detailPanelOption: {
+              ...eleComponentConfig // 标准 el-component 配置
+            }
+          },
+          ...
+        },
+        required: [], // 标记哪些字段是必填项
+      },
+      // table 相关配置
+      tableConfig: {
+        headerButtons: [{
+          label: '', // 按钮中文名
+          eventKey: '', // 按钮事件名
+          // 按钮事件具体配置
+          eventOption: {
+            // 当 eventKey === 'showComponent'
+            comName: '' // 组件名称
+          },
+          ...elButtonConfig // 标准 el-button 配置
+        }, ...],
+        rowButtons: [{
+          label: '', // 按钮中文名
+          eventKey: '', // 按钮事件名
+          eventOption: {
+            // 当 eventKey === 'showComponent'
+            comName: '' // 组件名称
+
+            // 当 eventKey === 'remove'
+            params: {
+              // paramKey = 参数的键值
+              // rowValueKey = 参数值, 格式为 schema::tableKey，到 table 中找相应的字段
+              paramKey: rowValueKey
+            }
+          }, // 按钮事件具体配置
+          ...elButtonConfig // 标准 el-button 配置
+        }, ...]
+      },
+      // search-bar 相关配置
+      searchConfig: {},
+      // 动态组件 相关配置
+      componentConfig: {
+        // create-form 表单相关配置
+        createForm: {
+          title: '', // 表单标题
+          saveButtonText: '', // 保存按钮文案
+        },
+        // edit-form 表单相关配置
+        editForm: {
+          mainKey: '', // 表单主键，用于唯一标识要修改的数据对象
+          title: '', // 表单标题
+          saveButtonText: '', // 保存按钮文案
+        },
+        // detail-panel 相关配置
+        detailPanel: {
+          mainKey: '', // 表单主键，用于唯一标识要修改的数据对象
+          title: '', // 表单标题
+        }
+        // ...支持用户动态扩展
+      }
+    }
+  }, ...]
+}
 ```
 
-### 服务端启动
+## 服务端启动
 
 ```javascript
-const { serverStart } = require("@perfect-bl/elpis");
+const {
+  serverStart
+} = require('@janice_wei/beeElpis');
+
+// 启动 beeElpis 服务
 const app = serverStart({});
 ```
 
-### 自定义服务端
+## 自定义服务端
 
-- router-schema
-- router
-- controller
-- service
-- extend
-- config
+在业务仓根目录按约定目录扩展，loader 会自动扫描并挂载：
 
-### 前端构建
+- `router-schema` — API 参数校验 schema（AJV）
+- `router` — 路由注册
+- `controller` — 控制器，继承 `Controller.Base(app)`
+- `service` — 服务层，继承 `Service.Base(app)`
+- `extend` — 扩展（logger 等）
+- `config` — 业务配置
+
+## 前端构建
 
 ```javascript
-const { frontendBuild } = require("@perfect-bl/elpis");
-frontendBuild(process.env._ENV); // 'local' | 'prod';
+const { frontendBuild } = require('@janice_wei/beeelpis');
+
+// 编译构建前端工程
+// local → webpack devServer；production → 产物落 app/public/dist/prod
+frontendBuild(process.env._ENV);
 ```
 
-### 自定义页面扩展
+## 自定义页面扩展
 
-太懒了，不想写
+在 `app/pages/` 目录下写入口 `entry.xxx.js`。
+
+## dashboard / custom-view 自定义页面扩展
+
+在 `app/pages/dashboard/xxxx` 下写页面。
+
+## dashboard / schema-view / components 动态组件扩展
+
+1. 在 `app/pages/dashboard/complex-view/schema-view/components` 下写组件
+2. 配置到 `app/pages/dashboard/complex-view/schema-view/components/component-config.js`
+
+注意：`componentConfig` 的 key 必须与组件表注册的 key 完全一致（含单复数），否则渲染时会报 `componentConfig[key].component` undefined。
+
+## schema-form 控件扩展
+
+1. 在 `app/widgets/schema-form/complex-view` 下写控件
+2. 配置到 `app/widgets/schema-form/form-item-config.js`
+
+## schema-search-bar 控件扩展
+
+1. 在 `app/widgets/schema-search-bar/complex-view` 下写控件
+2. 配置到 `app/widgets/schema-search-bar/search-item-config.js`

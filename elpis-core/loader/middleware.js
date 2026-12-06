@@ -18,14 +18,28 @@ const { sep } = path;
  *
  */
 module.exports = app => {
-  // 读取app/middleware/**/**.js
-  const middlewarePath = path.resolve(app.businessPath, `.${sep}middleware`);
-  // 提取所有的文件
-  const fileList = glob.sync(path.resolve(middlewarePath, `.${sep}**${sep}**.js`));
-  // 遍历所有文件目录，把内容加载到app.middlewares下
   const middlewares = {};
+  // 读取 beeElpis/app/middleware/**/**.js
+  const elpisMiddlewarePath = path.resolve(__dirname, `..${sep}..${sep}app${sep}middleware`);
+  // 提取所有的文件
+  const elpisFileList = glob.sync(path.resolve(elpisMiddlewarePath, `.${sep}**${sep}**.js`));
 
-  fileList.forEach(file => {
+  elpisFileList.forEach(file => {
+    handleFile(file);
+  });
+
+  // 读取 app/middleware/**/**.js
+  const businesMiddlewarePath = path.resolve(app.businessPath, `.${sep}middleware`);
+  // 提取所有的文件
+  const businesFileList = glob.sync(path.resolve(businesMiddlewarePath, `.${sep}**${sep}**.js`));
+
+  businesFileList.forEach(file => {
+    handleFile(file);
+  });
+
+  // 遍历所有文件目录，把内容加载到app.middlewares下
+  // fileList.forEach(file => {});
+  function handleFile (file) {
     // 提取文件名称
     let fileName = path.resolve(file);
 
@@ -52,7 +66,7 @@ module.exports = app => {
         tempMiddleware = tempMiddleware[fileNameArr[i]];
       }
     }
-  });
+  }
 
   // 挂载
   app.middlewares = middlewares;

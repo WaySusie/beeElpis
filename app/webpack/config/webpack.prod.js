@@ -24,12 +24,17 @@ const webpackConfig = webpackMerge.smart(baseConfig, {
     rules: [
       {
         test: /\.css$/,
-        use: [MinCssExtractPlugin.loader, 'happypack/loader?id=css'],
+        use: [MinCssExtractPlugin.loader, `${require.resolve('happypack/loader')}?id=css`],
       },
       {
         test: /\.js$/,
-        include: [path.resolve(process.cwd(), './app/pages')], // 只处理 pages 目录下的 js 文件
-        use: ['happypack/loader?id=js'],
+        include: [
+          // 处理 elips/app/pages 目录下的所有入口文件 (entry.xxx.js)
+          path.resolve(__dirname, '../../pages'),
+          // 处理 业务/app/pages 目录下的所有入口文件 (entry.xxx.js)
+          path.resolve(process.cwd(), './app/pages'),
+        ],
+        use: [`${require.resolve('happypack/loader')}?id=js`],
       },
     ],
   },
@@ -72,9 +77,9 @@ const webpackConfig = webpackMerge.smart(baseConfig, {
       ...happypackCommonConfig,
       id: 'js',
       loaders: [
-        `babel-loader?${JSON.stringify({
-          presets: ['@babel/preset-env'],
-          plugins: ['@babel/plugin-transform-runtime'],
+        `${require.resolve('babel-loader')}?${JSON.stringify({
+          presets: [require.resolve('@babel/preset-env')],
+          plugins: [require.resolve('@babel/plugin-transform-runtime')],
         })}`,
       ],
     }),
@@ -84,7 +89,7 @@ const webpackConfig = webpackMerge.smart(baseConfig, {
       id: 'css',
       loaders: [
         {
-          path: 'css-loader',
+          path: require.resolve('css-loader'),
           options: {
             importLoaders: 1,
           },

@@ -37,8 +37,8 @@ module.exports = app => {
 
         // 构造 project 关键数据
         const dtoProject = Object.keys(project).reduce((preObj, proKey) => {
-          const { key, name, desc, homepage } = project[proKey];
-          preObj[proKey] = { key, name, desc, homepage };
+          const { key, name, desc, homepage, homePage } = project[proKey];
+          preObj[proKey] = { key, name, desc, homepage: homepage || homePage };
 
           return preObj;
         }, {});
@@ -63,15 +63,12 @@ module.exports = app => {
 
       const projectList = await projectService.getProjectList({ proj_key });
 
-      // 构造返回结构，只返回关键数据
-      const doProjectList = projectList.map(item => {
-        const { modelKey, key, name, desc, homePage } = item;
-        return { modelKey, key, name, desc, homePage };
-      });
+      const normalizedList = projectList.map(item => ({
+        ...item,
+        homepage: item.homepage || item.homePage,
+      }));
 
-      this.success(ctx, projectList);
-
-      return doProjectList;
+      this.success(ctx, normalizedList);
     }
   };
 };

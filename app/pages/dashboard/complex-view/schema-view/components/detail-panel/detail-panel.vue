@@ -22,7 +22,7 @@
 </template>
 <script setup>
 import { ref, inject } from 'vue';
-import $curl from '$common/curl';
+import $curl from '$elipsCommon/curl';
 
 // 接受的参数
 const { components, api } = inject('schemaViewData');

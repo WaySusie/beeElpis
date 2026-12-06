@@ -17,12 +17,20 @@ const { sep } = path;
  *
  */
 module.exports = app => {
-  // 读取app/extend/**.js
-  const extendPath = path.resolve(app.businessPath, `.${sep}extend`);
+  // 读取 业务/app/extend/**.js
+  const elpisExtendPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}extend`);
   // 提取所有的文件
-  const fileList = glob.sync(path.resolve(extendPath, `.${sep}**${sep}**.js`));
+  const elpisFileList = glob.sync(path.resolve(elpisExtendPath, `.${sep}**${sep}**.js`));
 
-  fileList.forEach(file => {
+  elpisFileList.forEach(file => handlerFileList(file));
+
+  // 读取 业务/app/extend/**.js
+  const businessExtendPath = path.resolve(app.businessPath, `.${sep}extend`);
+  // 提取所有的文件
+  const businessFileList = glob.sync(path.resolve(businessExtendPath, `.${sep}**${sep}**.js`));
+  businessFileList.forEach(file => handlerFileList(file));
+
+  function handlerFileList (file) {
     // 提取文件名称
     let fileName = path.resolve(file);
 
@@ -44,5 +52,5 @@ module.exports = app => {
 
     // 挂在 extend 到 app 上
     app[fileName] = require(path.resolve(file))(app);
-  });
+  }
 };

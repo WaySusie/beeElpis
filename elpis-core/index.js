@@ -46,33 +46,39 @@ module.exports = {
     // 加载router-schema
     routerSchemaLoader(app);
     // console.log(app.routerSchema);
-    // console.log(`-- [start] routerSchema loaded --`);
+    console.log(`-- [start] routerSchema loaded --`);
 
     // 加载controller
     controllerLoader(app);
     // console.log(app.controller);
-    // console.log(`-- [start] controller loaded --`);
+    console.log(`-- [start] controller loaded --`);
 
     // 加载service
     serviceLoader(app);
     // console.log(app.service);
-    // console.log(`-- [start] service loaded --`);
+    console.log(`-- [start] service loaded --`);
 
     // 加载config
     configLoader(app);
     // console.log(app.config);
-    // console.log(`-- [start] config loaded --`);
+    console.log(`-- [start] config loaded --`);
 
     // 加载extend
     extendLoader(app);
     // console.log(app.extend);
     console.log(`-- [start] extend loaded --`);
 
-    // 注册全局中间件 是用户自定义的milddleware
+    // 注册 elpis中间件
+    const elpisMiddlewarePath = path.resolve(__dirname, `..${sep}app${sep}middleware.js`);
+    const elpisMiddleware = require(elpisMiddlewarePath);
+    elpisMiddleware(app);
+    console.log(`-- [start] load global elpis middleware loaded --`);
+
+    // 注册业务全局中间件 是用户自定义的milddleware
     // app.middleware.js
     try {
       require(`${app.businessPath}${sep}middleware.js`)(app);
-      console.log(`-- [start] load global middleware loaded --`);
+      console.log(`-- [start] load global business middleware loaded --`);
     } catch (error) {
       console.log('[exception ] there is no middleware file');
     }
