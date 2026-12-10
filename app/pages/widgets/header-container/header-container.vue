@@ -13,13 +13,15 @@
         <el-row type="flex" align="middle" justify="end" class="setting-panel">
           <slot name="setting-container"></slot>
           <img src="./asserts/avatar.png" class="avatar" />
-          <el-dropdown @command="handleUserCommand">
+          <el-dropdown trigger="click">
             <span class="user-name">
               {{ userName }}
               <i class="el-icon-arrow-down el-icon-right"> </i>
             </span>
             <template #dropdown>
-              <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+              <el-dropdown-menu>
+                <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
             </template>
           </el-dropdown>
         </el-row>
@@ -33,6 +35,8 @@
 </template>
 <script setup>
 import { ref } from 'vue';
+import md5 from 'md5';
+
 defineProps({
   title: {
     type: String,
@@ -42,10 +46,25 @@ defineProps({
 
 const userName = ref('张三');
 
-const handleUserCommand = event => {
-  if (event === 'logout') {
-    console.log('退出登录');
-  }
+const logout = async () => {
+  const st = Date.now();
+  const request = fetch('/api/auth/logout', {
+    method: 'GET',
+    credentials: 'include',
+    headers: {
+      s_t: String(st),
+      s_sign: md5(`klx05hb3n1c9ujp8uhxbs2ikkiowp212_${st}`),
+    },
+    redirect: 'manual',
+  }).catch(() => {});
+
+  await Promise.race([
+    request,
+    new Promise(resolve => setTimeout(resolve, 800)),
+  ]);
+
+  localStorage.removeItem('nickname');
+  window.location.assign('/view/auth/login');
 };
 </script>
 <style lang="less" scoped>
@@ -55,6 +74,7 @@ const handleUserCommand = event => {
   overflow: hidden;
   .header {
     max-height: 120px;
+    background-color: var(--el-bg-color, #141414);
     border-bottom: 1px solid #e8e8e8;
     .header-row {
       height: 60px;

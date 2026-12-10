@@ -18,7 +18,7 @@
 import { ref, toRef, provide } from 'vue';
 import FormItemConfig from './form-item-config';
 
-const Ajv = require('ajv');
+import Ajv from 'ajv';
 const ajv = new Ajv();
 provide('ajv', ajv);
 
