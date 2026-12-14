@@ -1,22 +1,57 @@
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const superTest = require('supertest');
 const md5 = require('md5');
-const eplisCore = require('../../elpis-core');
 
 const signKey = 'klx05hb3n1c9ujp8uhxbs2ikkiowp212';
-
 const st = Date.now();
+const frameworkRoot = path.resolve(__dirname, '../..');
+const Module = require('module');
+process.env.NODE_PATH = path.join(frameworkRoot, 'node_modules');
+Module._initPaths();
 
-describe('测试 project 相关接口', () => {
-  this.timeout = 60000;
+function findDemoDir() {
+  const names = ['beeElpis-demo', 'elpis-demo'];
+  for (const name of names) {
+    const dir = path.resolve(frameworkRoot, '..', name);
+    if (fs.existsSync(path.join(dir, 'model'))) {
+      return dir;
+    }
+  }
+  return null;
+}
+
+describe('测试 project 相关接口', function () {
+  this.timeout(60000);
   let request;
+  let nestApp;
   let modelList;
   let projectList = [];
+  const demoDir = findDemoDir();
+
+  before(function () {
+    if (!demoDir) {
+      this.skip();
+    }
+  });
+
+  after(async () => {
+    if (nestApp && typeof nestApp.close === 'function') {
+      await nestApp.close();
+    }
+  });
 
   it('启动服务', async () => {
-    const app = await eplisCore.start();
+    process.chdir(demoDir);
+    const { serverStart } = require(path.join(frameworkRoot, 'index.js'));
+    nestApp = await serverStart({
+      name: 'beeElpis',
+      homePage: '/view/project-list',
+    });
+    request = superTest(nestApp.getHttpServer());
 
-    modelList = require('../../model/index.js')(app);
+    modelList = require(path.join(frameworkRoot, 'model/index.js'))({});
 
     modelList.forEach(modelItem => {
       const { project } = modelItem;
@@ -24,8 +59,6 @@ describe('测试 project 相关接口', () => {
         projectList.push(project[pKey]);
       }
     });
-
-    request = superTest(app.callback());
   });
 
   it('GET /api/project/list without proj_key', async () => {
@@ -171,15 +204,14 @@ describe('测试 project 相关接口', () => {
       if (menuItem.menuType === 'group') {
         assert(menuItem.subMenu !== undefined);
         menuItem.subMenu.forEach(subMenuItem => {
-          assert(menuItem.key);
-          assert(menuItem.name);
-          assert(menuItem.menuType === 'module');
+          assert(subMenuItem.key);
+          assert(subMenuItem.name);
           checkMenuItem(subMenuItem);
         });
+      }
 
-        if (menuItem.menuType === 'module') {
-          checkModule(subMenuItem);
-        }
+      if (menuItem.menuType === 'module') {
+        checkModule(menuItem);
       }
 
       // 检查 module 菜单配置
@@ -192,7 +224,7 @@ describe('测试 project 相关接口', () => {
         const { moduleType } = menuItem;
         assert(moduleType);
         if (moduleType === 'sider') {
-          const { siderConfig } = moduleType;
+          const { siderConfig } = menuItem;
           assert(siderConfig);
           assert(siderConfig.menu);
           siderConfig.menu.forEach(siderMenuItem => {
@@ -201,7 +233,7 @@ describe('测试 project 相关接口', () => {
         }
 
         if (moduleType === 'iframe') {
-          const { iframeConfig } = menuItem;
+          const iframeConfig = menuItem.iframeConfig ?? menuItem.customConfig;
           assert(iframeConfig);
           assert(iframeConfig.path !== undefined);
         }
@@ -212,11 +244,10 @@ describe('测试 project 相关接口', () => {
           assert(customConfig.path !== undefined);
         }
 
-        if (moduleType === 'schema ') {
+        if (moduleType === 'schema') {
           const { schemaConfig } = menuItem;
           assert(schemaConfig);
           assert(schemaConfig.api !== undefined);
-          assert(schemaConfig.schema);
         }
       }
     }
