@@ -1,21 +1,8 @@
-// 引入 elpis-core
-const ElpisCore = require('./elpis-core');
 // 引入前端工程化构建方法
 const FEBuildDev = require('./app/vite/dev.js');
 const FEBuildProd = require('./app/vite/prod.js');
 
 module.exports = {
-  /**
-   * 服务端基础
-   */
-  Controller: {
-    Base: require('./app/controller/base.js'),
-  },
-
-  Service: {
-    Base: require('./app/service/base.js'),
-  },
-
   /**
    * 前端工程化构建
    * @param {*} env 环境变量 local/prod
@@ -29,11 +16,10 @@ module.exports = {
   },
   /**
    * 启动 elpis
-   * @param {*} options  项目配置，透传到 elpis-core
+   * @param {*} options  项目配置，透传到 Nest
    */
   serverStart (options = {}) {
-    const app = ElpisCore.start(options);
-
-    return app;
+    const { bootstrap } = require('./dist/main');
+    return bootstrap(options);
   },
 };

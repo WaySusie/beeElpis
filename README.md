@@ -1,8 +1,40 @@
 # beeElpis
 
-一个企业级全栈应用框架。基于 Koa + Vite + Vue 3，通过 DSL 配置驱动后台页面；业务仓（如 beeElpis-demo）通过约定目录扩展框架能力。
+一个企业级全栈应用框架。基于 **Nest + Vite + Vue 3**，通过 DSL 配置驱动后台页面；业务仓（如 beeElpis-demo）在 `app/modules/` 编写 Nest Module 扩展 API。
 
-包名：`@janice_wei/beeelpis`，入口为仓库根目录的 `index.js`。
+包名：`@janice_wei/beeelpis`，入口为仓库根目录的 `index.js`（`serverStart` → `dist/main`，`frontendBuild` 仍走 `app/vite/`）。
+
+## Part2 成果（Koa → 全 Nest）
+
+- HTTP 内核为 `NestFactory`，`serverStart()` 签名与 8080 监听不变
+- 框架模块在 `app/modules/`（`project`、`view`）；业务模块在业务仓 `app/modules/`，编译到 `dist/modules/**/*.module.js` 后由 `ElpisModule` 扫描挂载
+- `AppModule` 仅 `ConfigModule` + `ElpisModule.register()`；静态资源仍在 `NestFactory.create` 之后 `express.static` 兜底
+- `elpis-core/`、框架 Koa 业务目录、webpack 与 Koa 依赖已移除；Nest 源码与前端同级位于 `app/`（无顶层 `src/`）
+- Part3 规划能力落点：`app/ai/`（本 Part 未实现）
+
+### 顶层目录（beeElpis）
+
+| 路径 | 职责 |
+|------|------|
+| `app/main.ts` / `app.module.ts` / `elpis.module.ts` | Nest 启动与装配 |
+| `app/modules/` | 框架 Project、View |
+| `app/common/` | Guard / Filter / Pipe / 静态兜底 |
+| `app/config/`、`config/` | Nest 配置服务 + JS 配置合同 |
+| `app/pages/`、`app/vite/`、`app/public/`、`app/view/` | 前端多入口与模板 |
+| `model/` | DSL 模型索引 |
+| `dist/` | `nest build` 产物（`main.js` 供 `index.js` require） |
+
+### 双终端（业务仓 beeElpis-demo）
+
+```bash
+# 终端 A：Vite 开发服务，9002 出脚本与 HMR
+npm run build:dev
+
+# 终端 B：编译业务 Module + 启动 Nest（8080 页面与 API）
+npm run dev
+```
+
+`npm run dev` 会 `tsc` 编译 `app/modules/` → `dist/modules/`，`nodemon` 监听 `dist/modules` 热重启。生产前执行 `npm run build:prod` 打出前端产物。
 
 ## 安装与依赖
 
@@ -67,19 +99,7 @@ npm unlink
 
 ## Vite 版双终端启动
 
-业务仓不写 Vite 配置，也不改 `build.js`。在业务项目根目录开两个终端：
-
-```bash
-# 终端 1：Vite 开发服务，输出脚本与 HMR，监听 9002
-npm run build:dev
-
-# 终端 2：Koa 页面服务，读取 .tpl 并渲染页面
-npm run dev
-```
-
-- `local` 环境下，页面模板里的 script 指向 `http://127.0.0.1:9002/...` 绝对地址。
-- 页面服务端口由 `PORT` 决定，未设置时默认 `2026`。文档和验收里提到的 `8080` 指这套页面服务，不是 Vite 端口。
-- 生产构建在业务项目执行 `npm run build:prod`，产物落到业务仓 `app/public/dist/prod`，模板使用 `/dist/prod/` 相对路径，由 Koa static 提供。
+业务仓不写 Vite 配置，也不改 `build.js`。双终端约定见上文 **Part2 成果**；页面由 Nest `ViewController` 读 `.tpl`，脚本仍来自 9002（local）或 `/dist/prod/`（production）。
 
 ## 与 webpack 1.0 的差异
 
@@ -113,7 +133,8 @@ npm run dev
 | `npm link` | 将 `@janice_wei/beeelpis` 注册到全局，供其他项目 `npm link @janice_wei/beeelpis` |
 | `npm run lint` | ESLint 检查（提交前 ghooks 也会跑） |
 | `npm test` | 运行 Mocha 测试（`_ENV=local`） |
-| `npm run dev` | `_ENV=local` 启动 Koa 服务（nodemon） |
+| `npm run build` | 编译 Nest 内核到 `dist/` |
+| `npm run dev` | `_ENV=local` 启动框架自带进程（开发框架本身时用） |
 | `npm run build:dev` | Vite 开发服务，监听 9002，输出脚本 / HMR |
 | `npm run build:prod` | Vite 生产构建，产物落 `app/public/dist/prod` |
 
@@ -287,24 +308,17 @@ npm run dev
 ## 服务端启动
 
 ```javascript
-const {
-  serverStart
-} = require('@janice_wei/beeElpis');
+const { serverStart } = require('@janice_wei/beeelpis');
 
-// 启动 beeElpis 服务
-const app = serverStart({});
+// 启动 beeElpis Nest 服务（默认监听 8080）
+serverStart({});
 ```
 
-## 自定义服务端
+## 业务 API 扩展（Nest Module）
 
-在业务仓根目录按约定目录扩展，loader 会自动扫描并挂载：
+在业务仓 `app/modules/<name>/` 编写 `@Module` / `@Controller` / `@Service`，`tsc` 输出到 `dist/modules/`。框架 `ElpisModule` 扫描 `process.cwd()/dist/modules/**/*.module.js` 并挂到 `imports`（`FallbackModule` 固定最后）。校验失败仍为 HTTP 200 + `code: 442`；验签 `445`、缺 `proj_key` `446` 等行为与 1.0 一致。
 
-- `router-schema` — API 参数校验 schema（AJV）
-- `router` — 路由注册
-- `controller` — 控制器，继承 `Controller.Base(app)`
-- `service` — 服务层，继承 `Service.Base(app)`
-- `extend` — 扩展（logger 等）
-- `config` — 业务配置
+业务仓 `tsconfig` 可引用 `@janice_wei/beeelpis/app/types/express.d.ts`（`Request.projKey` 增强），勿重复维护一份 express 声明。
 
 ## 前端构建
 

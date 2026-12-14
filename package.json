@@ -15,17 +15,39 @@
         "type": "git",
         "url": "https://git.code.tencent.com/janice/elpis.git"
     },
+    "exports": {
+        ".": "./index.js",
+        "./types/express": "./app/types/express.d.ts",
+        "./dist/*": "./dist/*"
+    },
+    "files": [
+        "dist",
+        "index.js",
+        "app",
+        "config",
+        "model"
+    ],
     "scripts": {
         "lint": "eslint --quiet --ext js,vue .",
-        "test": "_ENV='local' mocha 'test'/**/*.js",
+        "test": "NODE_PATH=./node_modules _ENV='local' mocha 'test'/**/*.js",
         "dev": "_ENV='local' nodemon ./index.js ",
         "beta": "_ENV='beta' nodemon ./index.js ",
         "prod": "_ENV='production' nodemon ./index.js ",
         "build:dev": "node --max_old_space_size=4096 -e \"require('./app/vite/dev.js')()\"",
-        "build:prod": "node -e \"require('./app/vite/prod.js')()\""
+        "build:prod": "node -e \"require('./app/vite/prod.js')()\"",
+        "build": "nest build",
+        "build:watch": "nest build --watch",
+        "prepublishOnly": "npm run build"
     },
     "dependencies": {
         "@babel/runtime": "^7.27.0",
+        "@nestjs/common": "^12.0.0",
+        "@nestjs/core": "^12.0.0",
+        "@nestjs/platform-express": "^12.0.0",
+        "class-transformer": "^0.5.1",
+        "class-validator": "^0.15.1",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.1",
         "@vitejs/plugin-vue": "^5.2.4",
         "ajv": "^6.10.2",
         "axios": "^0.19.2",
@@ -37,18 +59,12 @@
         "glob": "^7.1.4",
         "jsonwebtoken": "^9.0.2",
         "knex": "^0.19.0",
-        "koa": "2.7.0",
-        "koa-bodyparser": "^4.2.1",
-        "koa-nunjucks-2": "^3.0.2",
-        "koa-router": "^7.4.0",
-        "koa-static": "^5.0.0",
-        "koa-useragent": "2.0.0",
-        "koa2-cors": "^2.0.6",
-        "less": "^3.8.1",
+        "less": "^4.1.0",
         "lodash": "^4.17.21",
         "log4js": "^6.9.1",
         "md5": "^2.2.1",
         "moment": "^2.29.4",
+        "nunjucks": "^3.2.4",
         "mysql": "^2.18.1",
         "mysql2": "^2.3.3",
         "node-schedule": "^2.1.1",
@@ -63,6 +79,10 @@
         "vuex": "^4.1.0"
     },
     "devDependencies": {
+        "@nestjs/cli": "^12.0.0",
+        "@nestjs/schematics": "^12.0.0",
+        "@types/md5": "^2.3.5",
+        "@types/node": "^22.10.0",
         "assert": "^2.0.0",
         "babel-eslint": "^10.0.2",
         "eslint": "^7.32.0",
@@ -71,6 +91,7 @@
         "ghooks": "~1.0.3",
         "mocha": "^6.1.4",
         "supertest": "^4.0.2",
+        "typescript": "^6.0.0",
         "validate-commit-msg": "~2.14.0"
     },
     "config": {
