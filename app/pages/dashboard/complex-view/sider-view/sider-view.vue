@@ -23,8 +23,8 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { useMenuStore } from '$store/menu.js';
-import SiderContainer from '$widgets/sider-container/sider-container.vue';
+import { useMenuStore } from '$elipsStore/menu.js';
+import SiderContainer from '$elipsWidgets/sider-container/sider-container.vue';
 import SubMenu from './complex-view/sub-menu/sub-menu.vue';
 
 const router = useRouter();

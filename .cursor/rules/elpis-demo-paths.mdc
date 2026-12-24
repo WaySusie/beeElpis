@@ -1,0 +1,16 @@
+---
+description: 对话里「elpis / demo 文件夹」默认指向的仓库路径
+alwaysApply: true
+---
+
+# elpis / demo 路径约定
+
+在未另行说明时：
+
+| 说法 | 默认仓库 | 典型绝对路径 |
+|------|----------|----------------|
+| **elpis 文件夹** | `beeElpis`（本框架仓） | `.../github/project/beeElpis` |
+| **demo 文件夹** | `beeElpis-demo`（业务仓） | `.../github/project/beeElpis-demo` |
+
+- 用户说「特殊情况我来确认」：若指向其他目录（如 `agent-demo`、`nest-demo`），以用户当次说明为准，不要擅自替换上述默认。
+- 跨仓改动时：框架/API 在 beeElpis，业务页面与 `app/modules/` 扩展在 beeElpis-demo。

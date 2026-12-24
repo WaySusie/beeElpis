@@ -51,10 +51,10 @@
 import { ref, watch, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowDown } from '@element-plus/icons-vue';
-import HeaderContainer from '$widgets/header-container/header-container.vue';
+import HeaderContainer from '$elipsWidgets/header-container/header-container.vue';
 import SubMenu from './complex-view/sub-menu/sub-menu.vue';
-import { useProjectStore } from '$store/project.js';
-import { useMenuStore } from '$store/menu.js';
+import { useProjectStore } from '$elipsStore/project.js';
+import { useMenuStore } from '$elipsStore/menu.js';
 
 const route = useRoute();
 

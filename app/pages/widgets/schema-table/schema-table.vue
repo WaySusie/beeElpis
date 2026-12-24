@@ -50,7 +50,7 @@
 </template>
 <script setup>
 import { ref, toRefs, computed, watch, nextTick, onMounted } from 'vue';
-import $curl from '$common/curl.js';
+import $curl from '$elipsCommon/curl.js';
 
 const props = defineProps({
   /**

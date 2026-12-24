@@ -18,7 +18,7 @@
 import { ref, toRef, provide } from 'vue';
 import FormItemConfig from './form-item-config';
 
-const Ajv = require('ajv');
+import Ajv from 'ajv';
 const ajv = new Ajv();
 provide('ajv', ajv);
 
@@ -36,12 +36,20 @@ const formComList = ref([]);
 
 // 表单校验
 const validate = () => {
-  return formComList.value.every(component => component.validate());
+  return formComList.value.every(component => {
+    if (!component || typeof component.validate !== 'function') {
+      return true;
+    }
+    return component.validate();
+  });
 };
 
 // 获取表单数据
 const getValue = () => {
   return formComList.value.reduce((dtoObj, component) => {
+    if (!component || typeof component.getValue !== 'function') {
+      return dtoObj;
+    }
     return {
       ...dtoObj,
       ...component.getValue(),

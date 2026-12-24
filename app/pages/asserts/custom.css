@@ -1,9 +1,12 @@
 html,body{
     height: 100%;
+    background-color: var(--el-bg-color-page, #0a0a0a);
+    color: var(--el-text-color-primary, #e5eaf3);
 }
 
 #root{
     height: 100%;
+    background-color: var(--el-bg-color-page, #0a0a0a);
 }
 
 input:webkit-autofill{

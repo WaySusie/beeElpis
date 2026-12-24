@@ -4,7 +4,7 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useMenuStore } from '$store/menu.js';
+import { useMenuStore } from '$elipsStore/menu.js';
 
 const route = useRoute();
 const menuStore = useMenuStore();
