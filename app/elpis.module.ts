@@ -1,4 +1,5 @@
 import { DynamicModule, INestApplication, Module } from '@nestjs/common';
+import { AiModule } from './ai/ai.module';
 import { applyStaticAssets } from './common/middleware/static.middleware';
 import { loadDistModules } from './elpis/load-dist-modules';
 import { FallbackModule } from './fallback/fallback.module';
@@ -13,6 +14,7 @@ export class ElpisModule {
       module: ElpisModule,
       imports: [
         ExtendModule,
+        AiModule,
         ProjectModule,
         ViewModule,
         ...loadDistModules(),

@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import cookieParser from 'cookie-parser';
 import { NestFactory } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { ApiSignGuard } from './common/guards/api-sign.guard';
@@ -10,6 +11,7 @@ import { ElpisModule } from './elpis.module';
 
 export async function bootstrap(options: BootstrapOptions = {}) {
   const app = await NestFactory.create(AppModule.register(options));
+  app.use(cookieParser());
   ElpisModule.configureStatic(app);
   const configService = app.get(ConfigService);
   app.useGlobalFilters(new AllExceptionsFilter(configService));
