@@ -5,6 +5,33 @@ import { BOOTSTRAP_OPTIONS, BootstrapOptions } from './bootstrap-options';
 
 const requireConfig = createRequire(__filename);
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function deepMerge(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+): Record<string, unknown> {
+  const merged: Record<string, unknown> = { ...target };
+
+  for (const key of Object.keys(source)) {
+    const sourceValue = source[key];
+    const targetValue = merged[key];
+
+    if (isPlainObject(sourceValue) && isPlainObject(targetValue)) {
+      merged[key] = deepMerge(targetValue, sourceValue);
+      continue;
+    }
+
+    if (sourceValue !== undefined) {
+      merged[key] = sourceValue;
+    }
+  }
+
+  return merged;
+}
+
 @Injectable()
 export class ConfigService {
   private readonly config: Record<string, any>;
@@ -39,11 +66,14 @@ export class ConfigService {
       );
     }
 
-    this.config = {
-      ...frameworkDefault,
-      ...businessDefault,
-      ...envConfig,
-    };
+    this.config = deepMerge(
+      deepMerge(
+        deepMerge({}, frameworkDefault as Record<string, unknown>),
+        businessDefault as Record<string, unknown>,
+      ),
+      envConfig as Record<string, unknown>,
+    ) as Record<string, any>;
+
     if (options?.name !== undefined) {
       this.config.name = options.name;
     }

@@ -11,3 +11,6 @@ docs/
 dist
 outputs
 *.tsbuildinfo
+.cursor/
+.vscode/
+test.md

@@ -1,34 +1,58 @@
-export interface TraceStep {
-  [key: string]: unknown;
+import type { Step } from '../contracts';
+
+export const TRACE_STORE = Symbol('TRACE_STORE');
+export const VECTOR_STORE = Symbol('VECTOR_STORE');
+export const MEMORY_STORE = Symbol('MEMORY_STORE');
+
+export interface TraceRun {
+  runId: string;
+  agentName?: string;
+  input?: unknown;
+  output?: string;
+  steps: Step[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface TraceStore {
-  append(runId: string, step: TraceStep): Promise<void>;
-  list(runId: string): Promise<TraceStep[]>;
+  save(run: TraceRun): Promise<void>;
+  load(runId: string): Promise<TraceRun | null>;
 }
 
-export interface MemoryEntry {
-  [key: string]: unknown;
+export type MemoryEntry = {
+  role: 'user' | 'assistant';
+  content: string;
+};
+
+export interface ThreadCheckpoint {
+  threadId: string;
+  messages: MemoryEntry[];
+  updatedAt: number;
 }
 
 export interface MemoryStore {
-  get(threadId: string): Promise<MemoryEntry[]>;
-  append(threadId: string, entry: MemoryEntry): Promise<void>;
+  save(checkpoint: ThreadCheckpoint): Promise<void>;
+  load(threadId: string): Promise<ThreadCheckpoint | null>;
+  delete?(threadId: string): Promise<void>;
 }
 
-export interface VectorQuery {
-  text: string;
-  topK?: number;
-  filter?: Record<string, unknown>;
-}
-
-export interface VectorMatch {
+export type VectorRecord = {
   id: string;
+  docId: string;
+  text: string;
+  embedding: number[];
+  meta?: Record<string, unknown>;
+};
+
+export type VectorQueryHit = {
+  id: string;
+  docId: string;
+  text: string;
   score: number;
-  metadata?: Record<string, unknown>;
-}
+  meta?: Record<string, unknown>;
+};
 
 export interface VectorStore {
-  upsert(ids: string[], vectors: number[][], metadata?: Record<string, unknown>[]): Promise<void>;
-  query(query: VectorQuery): Promise<VectorMatch[]>;
+  upsert(records: VectorRecord[]): Promise<void>;
+  query(embedding: number[], topK: number): Promise<VectorQueryHit[]>;
 }

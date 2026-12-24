@@ -79,16 +79,18 @@ const logout = async () => {
     .header-row {
       height: 60px;
       padding: 0 20px;
+      flex-wrap: nowrap;
       .title-panel {
         width: 180px;
         min-width: 180px;
+        flex-shrink: 0;
         .logo {
           margin-right: 10px;
           width: 25px;
           height: 25px;
           border-radius: 50%;
         }
-        .title {
+        .text {
           font-size: 15px;
           font-weight: 500;
         }
@@ -97,7 +99,9 @@ const logout = async () => {
 
     .setting-panel {
       margin-left: auto;
-      max-width: 180px;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+      max-width: none;
       .avatar {
         width: 30px;
         height: 30px;
@@ -120,5 +124,10 @@ const logout = async () => {
 }
 :deep(.el-header) {
   padding: 0;
+}
+:deep(.header-row > .el-menu--horizontal) {
+  flex: 1;
+  min-width: 0;
+  border-bottom: none;
 }
 </style>
